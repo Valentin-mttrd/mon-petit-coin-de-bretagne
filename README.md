@@ -41,6 +41,18 @@ research/                     Notes d'audit du site actuel, synthèse des avis, 
 assets/source/                Copie locale des ~65 photos originales (archive)
 ```
 
+## Design et animations
+
+Palette de bleus (marine, océan, écume), typographies Fraunces (titres) et Inter (texte). Tout le style est dans `css/style.css`, les animations dans `js/main.js`, ajoutées au chargement sans toucher aux fichiers HTML :
+
+- en-tête transparent sur la grande photo, vitré au défilement, masqué en descendant et réaffiché en remontant ;
+- titres principaux qui montent mot à mot, vagues animées en bas des grandes photos ;
+- photos qui s'ouvrent comme des volets, apparitions en cascade, chiffres clés qui défilent ;
+- reflets d'eau sur les photos de la piscine, lumière du matin sur celles du petit-déjeuner ;
+- parallaxe léger, bandeau défilant (accueil), rose des vents en filigrane dans le pied de page, menu mobile plein écran.
+
+Les états « avant apparition » ne s'appliquent que si JavaScript tourne (classe `js` posée dans le `<head>`) : l'éditeur `/admin` et les navigateurs sans script affichent tout le contenu. Toutes les animations s'arrêtent si le visiteur a demandé à limiter les mouvements (`prefers-reduced-motion`).
+
 ## Gestion du site (`/admin/`)
 
 Un espace d'administration permet de modifier le site sans toucher au code, depuis un ordinateur ou un téléphone : **https://www.monpetitcoindebretagne.com/admin/**
