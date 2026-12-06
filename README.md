@@ -32,6 +32,8 @@ css/style.css                 Feuille de style unique (charte graphique)
 js/main.js                    Menu mobile, apparitions au scroll
 js/annonces.js                Pop-ups et bandeaux (gérés depuis /admin)
 js/carousel.js                Carrousels de photos + agrandissement plein écran (galeries comprises)
+js/theme.js, css/themes.css   Thèmes saisonniers (gérés depuis /admin)
+content/theme.json            Programmation des thèmes
 content/annonces.json         Annonces enregistrées par l'espace d'administration
 admin/index.html              Espace d'administration du site
 js/activities-data.js         Données du guide local (à éditer pour ajouter/modifier une activité)
@@ -58,6 +60,7 @@ Les états « avant apparition » ne s'appliquent que si JavaScript tourne (clas
 Un espace d'administration permet de modifier le site sans toucher au code, depuis un ordinateur ou un téléphone : **https://www.monpetitcoindebretagne.com/admin/**
 
 - **Annonces** : pop-ups d'événement (titre, texte, photo, bouton, dates d'affichage, fréquence) et bandeaux d'information en haut de page. Enregistrées dans `content/annonces.json`, affichées par `js/annonces.js` (inclus sur toutes les pages).
+- **Thèmes** : thèmes saisonniers (Noël, Nouvel An, Hiver, Saint-Valentin, Printemps, Été, Automne, Halloween) à appliquer tout de suite ou à programmer par dates ; couleurs d'accent, teinte des grandes photos, décor (guirlande, lune, soleil) et effet animé facultatif (neige, confettis, cœurs, pétales, reflets, feuilles, chauves-souris). Enregistrés dans `content/theme.json`, appliqués par `js/theme.js` (dans le `<head>` de chaque page) avec `css/themes.css`. Si deux thèmes se chevauchent, le plus court l'emporte. Aperçu sans publier : ajouter `?theme=noel` à l'adresse d'une page (`?theme=fin` pour quitter).
 - **Pages** : modification directe des textes (toucher un texte pour l'écrire), des liens et des photos de chaque page ; duplication / suppression / déplacement d'une ligne de tableau, d'un élément de liste ou d'un bloc.
 - **Carrousels** : bouton « ＋ Carrousel » dans l'éditeur de pages (placé sous la partie sélectionnée). Toucher une photo d'un carrousel ou d'une galerie ouvre son gestionnaire : ajout de plusieurs photos d'un coup, ordre, description, légende, remplacement, suppression, transformation d'une galerie en carrousel. Rendu par `js/carousel.js` (flèches, points, clavier, glisser au doigt, agrandissement plein écran).
 - **Remplacer** : rechercher un texte sur tout le site et le remplacer partout en une fois.

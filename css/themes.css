@@ -1,0 +1,81 @@
+/* =========================================================================
+   Thèmes saisonniers — chargé par js/theme.js uniquement quand un thème est
+   actif (attribut data-theme sur <html>). Chaque thème change les couleurs
+   d'accent, teinte les grandes photos et ajoute un décor discret ; le reste
+   du site (mise en page, textes, bleu marine) ne bouge pas.
+   ========================================================================= */
+
+/* ---- Couleurs d'accent ----
+   --ocean : intitulés, liens, boutons au survol (contraste vérifié sur fond clair)
+   --azure : étoiles des avis, numéros, focus
+   --sky   : accents clairs sur fond sombre (titres en italique sur photo, pied de page)
+   --theme-tint : teinte posée sur les grandes photos */
+:root[data-theme="noel"] { --ocean: #a51f2b; --azure: #b8923a; --sky: #f3d38a; --lagoon: #e4eef2; --theme-tint: linear-gradient(180deg, rgba(20, 50, 110, 0.55), rgba(165, 31, 43, 0.3)); }
+:root[data-theme="nouvel-an"] { --ocean: #8a6a1c; --azure: #b8923a; --sky: #f1dc9f; --theme-tint: linear-gradient(180deg, rgba(10, 20, 50, 0.55), rgba(201, 162, 75, 0.4)); }
+:root[data-theme="hiver"] { --ocean: #2c6a86; --azure: #4e9cc0; --sky: #d7f0fb; --theme-tint: linear-gradient(180deg, rgba(200, 230, 250, 0.6), rgba(120, 170, 210, 0.4)); }
+:root[data-theme="saint-valentin"] { --ocean: #b02a52; --azure: #d4577b; --sky: #f6bfd0; --theme-tint: linear-gradient(180deg, rgba(212, 87, 123, 0.45), rgba(246, 191, 208, 0.35)); }
+:root[data-theme="printemps"] { --ocean: #3f7a3a; --azure: #c25d80; --sky: #f5c6d6; --theme-tint: linear-gradient(180deg, rgba(245, 198, 214, 0.45), rgba(150, 200, 120, 0.35)); }
+:root[data-theme="ete"] { --ocean: #b8501f; --azure: #d38f12; --sky: #ffd98a; --theme-tint: linear-gradient(200deg, rgba(255, 200, 100, 0.65), rgba(255, 140, 60, 0.28) 55%, rgba(30, 160, 170, 0.22)); }
+:root[data-theme="automne"] { --ocean: #9a4a17; --azure: #b9781f; --sky: #f2c27a; --theme-tint: linear-gradient(180deg, rgba(217, 150, 60, 0.55), rgba(154, 74, 23, 0.38)); }
+:root[data-theme="halloween"] { --ocean: #b5480f; --azure: #6b35a0; --sky: #ffb066; --navy-deep: #140c1f; --theme-tint: linear-gradient(180deg, rgba(91, 42, 134, 0.75), rgba(230, 106, 31, 0.4)); }
+
+/* ---- Teinte des grandes photos ---- */
+[data-theme] .hero__media::before,
+[data-theme] .page-hero__media::before,
+[data-theme] .cta-band__media::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: var(--theme-tint, none); mix-blend-mode: soft-light;
+}
+[data-theme] .marquee__text { color: var(--sky); }
+[data-theme] .hero h1 em, [data-theme] .page-hero h1 em { color: var(--sky); }
+
+/* ---- Guirlande lumineuse sous le menu (Noël, Nouvel An) ---- */
+[data-theme="noel"] .site-header::before, [data-theme="noel"] .site-header::after,
+[data-theme="nouvel-an"] .site-header::before, [data-theme="nouvel-an"] .site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 14px; pointer-events: none;
+  background-repeat: repeat-x; background-size: 64px 14px;
+}
+[data-theme="noel"] .site-header::before, [data-theme="nouvel-an"] .site-header::before {
+  background-image:
+    radial-gradient(circle at 16px 9px, var(--bulb-a) 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 48px 9px, var(--bulb-b) 0 3.5px, transparent 4.5px),
+    radial-gradient(ellipse 34px 7px at 32px 0, transparent 5.5px, rgba(20, 40, 30, 0.55) 6px, transparent 7px);
+  animation: theme-twinkle 1.6s ease-in-out infinite alternate;
+}
+[data-theme="noel"] .site-header::after, [data-theme="nouvel-an"] .site-header::after {
+  background-image: radial-gradient(circle at 32px 11px, var(--bulb-c) 0 3.5px, transparent 4.5px);
+  animation: theme-twinkle 1.6s ease-in-out 0.8s infinite alternate-reverse;
+}
+[data-theme="noel"] .site-header { --bulb-a: #ffcf5c; --bulb-b: #e2363f; --bulb-c: #5fd18a; }
+[data-theme="nouvel-an"] .site-header { --bulb-a: #ffe3a1; --bulb-b: #f6c35b; --bulb-c: #ffffff; }
+@keyframes theme-twinkle { from { opacity: 1; filter: drop-shadow(0 0 4px rgba(255, 220, 140, 0.9)); } to { opacity: 0.45; filter: none; } }
+
+/* ---- Pleine lune (Halloween) et soleil (Été) sur la grande photo d'accueil ---- */
+[data-theme="halloween"] .hero::after, [data-theme="ete"] .hero::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none; border-radius: 50%;
+  top: clamp(5rem, 12vh, 8rem); right: clamp(2rem, 10vw, 10rem); width: clamp(120px, 16vw, 240px); aspect-ratio: 1;
+}
+[data-theme="halloween"] .hero::after {
+  background:
+    radial-gradient(circle at 34% 40%, rgba(196, 96, 26, 0.32) 0 7%, transparent 8%),
+    radial-gradient(circle at 63% 30%, rgba(196, 96, 26, 0.26) 0 5%, transparent 6%),
+    radial-gradient(circle at 56% 63%, rgba(196, 96, 26, 0.28) 0 10%, transparent 11%),
+    radial-gradient(circle at 26% 66%, rgba(196, 96, 26, 0.2) 0 4%, transparent 5%),
+    radial-gradient(circle at 42% 38%, #ffeccc 0%, #ffc47a 48%, #f08a35 68%, rgba(240, 138, 53, 0) 70.5%);
+  box-shadow: 0 0 120px 46px rgba(255, 140, 50, 0.26);
+  opacity: 0.82;
+  animation: theme-glow 6s ease-in-out infinite alternate;
+}
+[data-theme="ete"] .hero::after {
+  background: radial-gradient(circle, rgba(255, 240, 190, 0.95) 0%, rgba(255, 200, 90, 0.6) 35%, rgba(255, 180, 60, 0) 70%);
+  mix-blend-mode: screen;
+  animation: theme-glow 7s ease-in-out infinite alternate;
+}
+@keyframes theme-glow { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* ---- Halloween : un peu plus sombre ---- */
+[data-theme="halloween"] .marquee, [data-theme="halloween"] .site-footer, [data-theme="halloween"] .bg-navy { background-color: var(--navy-deep); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme] .site-header::before, [data-theme] .site-header::after, [data-theme] .hero::after { animation: none !important; }
+}

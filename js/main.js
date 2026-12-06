@@ -56,6 +56,7 @@
   var lastY = window.scrollY;
   function onHeaderScroll() {
     if (!header) return;
+    placeHeader();
     var y = window.scrollY;
     header.classList.toggle("is-scrolled", y > 40);
     var navOpen = mobileNav && mobileNav.classList.contains("is-open");
@@ -63,8 +64,20 @@
     else if (y < lastY - 4 || y <= 500) header.classList.remove("is-hidden");
     lastY = y;
   }
+  /* Bandeau d'annonce (js/annonces.js) au-dessus d'une page à grande photo :
+     l'en-tête, fixe, se place juste dessous tant que le bandeau est visible */
+  var bandeau = null;
+  function placeHeader() {
+    if (!header || !hasHero) return;
+    if (bandeau && !bandeau.isConnected) bandeau = null;
+    if (!bandeau) bandeau = document.querySelector(".mpcb-bandeau");
+    var h = bandeau ? bandeau.offsetHeight : 0;
+    header.style.top = h ? Math.max(0, h - window.scrollY) + "px" : "";
+  }
   if (header) {
     header.addEventListener("focusin", function () { header.classList.remove("is-hidden"); });
+    if (hasHero && "MutationObserver" in window) new MutationObserver(placeHeader).observe(document.body, { childList: true });
+    window.addEventListener("resize", placeHeader);
     onHeaderScroll();
   }
 
@@ -112,6 +125,14 @@
     }
     return getComputedStyle(document.body).backgroundColor;
   }
+  var waves = [];
+  function paintWaves() {
+    waves.forEach(function (w) {
+      var color = w.next ? bgOf(w.next) : getComputedStyle(document.body).backgroundColor;
+      w.paths.forEach(function (p) { p.setAttribute("fill", color); });
+    });
+  }
+  document.addEventListener("mpcb:theme", paintWaves);
   $$(".hero, .page-hero, .cta-band").forEach(function (sec) {
     var next = sec.nextElementSibling || (sec.parentElement && sec.parentElement.nextElementSibling);
     var color = next ? bgOf(next) : getComputedStyle(document.body).backgroundColor;
@@ -130,6 +151,7 @@
     front.setAttribute("d", wavePath(62, 22, 720));
     front.setAttribute("fill", color);
     svg.appendChild(back); svg.appendChild(front);
+    waves.push({ next: next, paths: [back, front] });
     wrap.appendChild(svg);
     sec.appendChild(wrap);
   });
