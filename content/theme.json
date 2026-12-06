@@ -8,6 +8,14 @@
       "fin": "2026-12-26",
       "effet": true,
       "actif": true
+    },
+    {
+      "id": "amxc02sv3hlqk",
+      "theme": "nouvel-an",
+      "debut": "2026-12-27",
+      "fin": "2027-01-06",
+      "effet": true,
+      "actif": true
     }
   ]
 }
