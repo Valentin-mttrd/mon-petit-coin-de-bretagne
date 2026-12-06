@@ -1,4 +1,22 @@
 {
   "version": 1,
-  "annonces": []
+  "annonces": [
+    {
+      "id": "amxbubhmrddq9",
+      "actif": true,
+      "type": "popup",
+      "titre": "Bons cadeaux",
+      "texte": "Et si cette année vous offriez une parenthèse de bonheur ?",
+      "image": "/assets/annonces/amxbubhmrddq9-20261206-135600.jpg",
+      "bouton": {
+        "texte": "Commander",
+        "lien": "/contact.html"
+      },
+      "debut": "2026-12-06",
+      "fin": "2026-12-31",
+      "pages": "accueil",
+      "frequence": "visite",
+      "delai": 2
+    }
+  ]
 }
