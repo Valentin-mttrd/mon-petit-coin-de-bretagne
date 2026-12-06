@@ -154,6 +154,8 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
 .modal-box.mid{width:min(720px,100%)}
 .car-where{margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:var(--mist);font-size:.88rem;color:var(--navy)}
 .car-list{display:grid;gap:.6rem;margin-bottom:1rem}
+.car-pos{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.6rem .9rem;border-radius:10px;background:var(--mist);font-size:.88rem;color:var(--navy)}
+.car-pos span{flex:1;min-width:180px}
 .car-empty{padding:1.4rem;border:2px dashed var(--line);border-radius:var(--radius);text-align:center;color:var(--slate);font-size:.9rem}
 .car-item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.6rem;border:1px solid var(--line);border-radius:12px;background:#fff}
 .car-item img{width:96px;height:72px;object-fit:cover;border-radius:8px;background:var(--linen)}
@@ -476,6 +478,11 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
     <div class="modal-head"><h2 id="carTitle">Carrousel de photos</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
     <div class="modal-body">
       <p class="car-where" id="carWhere" hidden></p>
+      <div class="car-pos" id="carPos" hidden>
+        <span id="carPosText"></span>
+        <button type="button" class="btn btn-sm btn-outline" id="carUp">↑ Monter</button>
+        <button type="button" class="btn btn-sm btn-outline" id="carDown">↓ Descendre</button>
+      </div>
       <div class="field" id="carHeadingField">
         <label for="carHeading">Titre au-dessus des photos</label>
         <input type="text" id="carHeading" maxlength="80" placeholder="ex. La chambre en images">
@@ -1021,6 +1028,8 @@ var Editor = {
     $("#carReplace").addEventListener("change", function (e) { self.replaceCarFile(e); });
     $("#carApply").addEventListener("click", function () { self.applyCar(); });
     $("#carDelete").addEventListener("click", function () { self.deleteCar(); });
+    $("#carUp").addEventListener("click", function () { self.moveCar(-1); });
+    $("#carDown").addEventListener("click", function () { self.moveCar(1); });
     $("#carConvert").addEventListener("click", function () { self.car.convert = true; self.renderCar(); });
     $$("#ctxBar [data-act]").forEach(function (b) {
       b.addEventListener("mousedown", function (e) { e.preventDefault(); }); // garder la sélection dans la page
@@ -1321,6 +1330,7 @@ var Editor = {
     $("#carDelete").textContent = c.kind === "carousel" ? "Supprimer le carrousel" : "Supprimer la galerie";
     $("#carConvert").hidden = c.kind !== "gallery" || !!c.convert;
     if (c.convert) { $("#carWhere").textContent = "La galerie sera transformée en carrousel quand vous cliquerez sur « Appliquer »."; $("#carWhere").hidden = false; }
+    self.showCarPos();
     var list = $("#carList");
     list.innerHTML = "";
     if (!c.items.length) { list.innerHTML = '<div class="car-empty">Aucune photo pour l\'instant. Ajoutez-en avec le bouton ci-dessous.</div>'; return; }
@@ -1354,6 +1364,42 @@ var Editor = {
       list.appendChild(row);
     });
   },
+  /* Position d'un carrousel existant : déplacé d'une partie de page à la fois */
+  carSection: function () {
+    var c = this.car;
+    if (!c || c.isNew || !c.root || !c.root.isConnected) return null;
+    var sec = c.root.closest("main > section, body > section");
+    return sec && sec.querySelectorAll("[data-carousel], .gallery").length === 1 && !$$("p, h1, h2, h3, li, table", sec).some(function (x) { return !c.root.contains(x) && !x.closest(".section-head"); }) ? sec : null;
+  },
+  sectionName: function (sec) {
+    if (!sec) return "";
+    var h = sec.querySelector("h1, h2, h3");
+    return h ? "« " + h.textContent.trim().slice(0, 60) + " »" : sec.classList.contains("page-hero") ? "le haut de la page" : "une partie sans titre";
+  },
+  showCarPos: function () {
+    var sec = this.carSection();
+    $("#carPos").hidden = !sec;
+    if (!sec) return;
+    var prev = sec.previousElementSibling, next = sec.nextElementSibling;
+    prev = prev && prev.tagName === "SECTION" ? prev : null;
+    next = next && next.tagName === "SECTION" ? next : null;
+    $("#carPosText").textContent = prev ? "Placé sous " + this.sectionName(prev) + "." : "Placé en haut de la page.";
+    $("#carUp").disabled = !prev || prev.classList.contains("page-hero");
+    $("#carDown").disabled = !next;
+  },
+  moveCar: function (dir) {
+    var sec = this.carSection(); if (!sec) return;
+    var other = dir < 0 ? sec.previousElementSibling : sec.nextElementSibling;
+    if (!other || other.tagName !== "SECTION") return;
+    var ws = sec.previousSibling;
+    if (!(ws && ws.nodeType === 3 && !ws.nodeValue.trim())) ws = null;
+    if (ws) ws.remove();
+    if (dir < 0) { other.before(sec); if (ws) sec.after(ws); }
+    else { if (ws) other.after(ws); (ws || other).after(sec); }
+    this.showCarPos();
+    this.updateDirty();
+    try { sec.scrollIntoView({ block: "start" }); } catch (e) {}
+  },
   /* Prépare une photo choisie : redimensionnée, gardée en attente jusqu'à la publication */
   carPhoto: function (data) {
     var slug = this.page.replace(/\.html$/, "").replace(/[^a-z0-9]+/gi, "-");
@@ -1375,7 +1421,9 @@ var Editor = {
       return p.then(function () {
         $("#busyText").textContent = "Préparation des photos (" + (done + 1) + "/" + files.length + ")…";
         return compressImage(file, 1800, 0.82).then(function (data) {
-          var alt = file.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").replace(/^(img|dsc|pxl|photo|image)?\s*\d[\d\s]*$/i, "").trim();
+          var alt = file.name.replace(/\.[a-z0-9]+$/i, "").replace(/\s*\(\d+\)$/, "").replace(/[-_]+/g, " ").trim();
+          // Noms automatiques d'appareil photo ou de téléphone : pas une description
+          if (/\d{3,}|[0-9a-f]{12,}|^(img|dsc|dscn|pxl|photo|image|whatsapp|screenshot|capture)\s*\d*$/i.test(alt)) alt = "";
           self.car.items.push({ img: self.carPhoto(data), alt: alt, cap: "", preview: data.dataUrl });
         }).catch(function () { failed++; }).then(function () { done++; });
       });
