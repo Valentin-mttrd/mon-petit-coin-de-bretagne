@@ -3,7 +3,7 @@
   "annonces": [
     {
       "id": "amxbubhmrddq9",
-      "actif": false,
+      "actif": true,
       "type": "popup",
       "titre": "Bons cadeaux",
       "texte": "Et si cette année vous offriez une parenthèse de bonheur ?",
