@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f3247">
+<title>Gestion du site — Mon Petit Coin de Bretagne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1a22;--navy:#0f3247;--navy-deep:#061420;--ocean:#2b6980;--azure:#3f8aa6;
+  --sky:#9cd2e3;--lagoon:#bfe0ec;--slate:#5c7c8a;--mist:#eef6f8;--linen:#e3eef2;
+  --white:#fff;--line:rgba(11,26,34,.12);--ok:#1f7a55;--warn:#a5641a;--danger:#b03a3a;
+  --radius:10px;--radius-lg:16px;--shadow:0 14px 34px -20px rgba(6,20,32,.35);
+  --font-title:"Fraunces",Georgia,serif;--font-body:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --nav-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--mist);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+a{color:var(--ocean)}
+h1,h2,h3{font-family:var(--font-title);font-weight:600;color:var(--navy);line-height:1.2;margin:0}
+h2{font-size:1.45rem}
+h3{font-size:1.1rem}
+.muted{color:var(--slate)}
+.small{font-size:.86rem}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.6rem 1.1rem;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,opacity .2s;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:not(:disabled):hover{background:var(--ocean)}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn-outline:not(:disabled):hover{border-color:var(--azure)}
+.btn-ghost{background:transparent;color:var(--navy)}
+.btn-ghost:hover{background:var(--linen)}
+.btn-danger{background:#fff;border-color:rgba(176,58,58,.35);color:var(--danger)}
+.btn-sm{min-height:36px;padding:.35rem .8rem;font-size:.88rem}
+.icon-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%}
+:focus-visible{outline:2px solid var(--azure);outline-offset:2px}
+
+/* Champs */
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.field label,.field .label{font-weight:600;font-size:.9rem;color:var(--navy)}
+.field .hint{font-size:.82rem;color:var(--slate)}
+input[type=text],input[type=url],input[type=password],input[type=date],input[type=number],select,textarea{width:100%;min-height:44px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:1rem}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azure);box-shadow:0 0 0 3px rgba(63,138,166,.18)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg label{display:flex;align-items:center;gap:.45rem;padding:.55rem .85rem;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:500;font-size:.92rem}
+.seg input{accent-color:var(--navy)}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--linen)}
+.switch{position:relative;display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font-weight:600;font-size:.92rem}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:44px;height:26px;border-radius:999px;background:#c5d3d9;position:relative;transition:background .2s;flex:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked+.track{background:var(--ok)}
+.switch input:checked+.track::after{transform:translateX(18px)}
+.switch input:focus-visible+.track{outline:2px solid var(--azure);outline-offset:2px}
+
+/* Connexion */
+.login{min-height:100%;display:grid;place-items:center;padding:1.5rem;background:linear-gradient(160deg,var(--navy-deep),var(--navy) 60%,var(--ocean))}
+.login-card{width:min(520px,100%);background:#fff;border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow)}
+.login-card h1{font-size:1.7rem;margin-bottom:.3rem}
+.steps{margin:1.2rem 0;padding:1rem 1.1rem 1rem 2.4rem;background:var(--mist);border-radius:var(--radius);font-size:.92rem}
+.steps li{margin-bottom:.45rem}
+.steps li:last-child{margin-bottom:0}
+details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bottom:.5rem}
+.error{color:var(--danger);font-weight:500;font-size:.92rem;margin:.5rem 0 0}
+
+/* Cadre de l'application */
+.shell{min-height:100%;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:1rem;padding:.7rem clamp(1rem,3vw,2rem);background:var(--navy);color:#fff}
+.top .brand{font-family:var(--font-title);font-weight:600;font-size:1.08rem;line-height:1.1}
+.top .brand span{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.top .spacer{flex:1}
+.top a{color:#fff}
+.live{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:500;padding:.35rem .7rem;border-radius:999px;background:rgba(255,255,255,.1)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.live.ok::before{background:#58d39b}
+.live.wait::before{background:#f3c26b;animation:pulse 1s infinite alternate}
+.live.warn::before{background:#f08a6b}
+@keyframes pulse{to{opacity:.3}}
+.tabs{display:flex;gap:.25rem;padding:0 clamp(1rem,3vw,2rem);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:25;overflow-x:auto}
+.tabs button{display:flex;align-items:center;gap:.45rem;border:0;background:none;padding:.95rem .9rem;font-weight:600;color:var(--slate);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--navy)}
+.tabs svg{width:19px;height:19px}
+.view{padding:clamp(1rem,3vw,2rem);max-width:1100px;width:100%;margin:0 auto}
+.view-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.view-head p{margin:.3rem 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.1rem 1.2rem;box-shadow:0 1px 0 rgba(6,20,32,.03)}
+.empty{text-align:center;padding:2.5rem 1.25rem;color:var(--slate)}
+.empty h3{margin-bottom:.4rem}
+
+/* Annonces */
+.ann-list{display:grid;gap:.8rem}
+.ann{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center}
+.ann-thumb{width:64px;height:64px;border-radius:12px;background:var(--linen);display:grid;place-items:center;overflow:hidden;color:var(--ocean)}
+.ann-thumb img{width:100%;height:100%;object-fit:cover}
+.ann-thumb svg{width:28px;height:28px}
+.ann h3{font-family:var(--font-body);font-size:1rem;font-weight:700;margin-bottom:.15rem}
+.ann .meta{display:flex;flex-wrap:wrap;gap:.35rem .7rem;align-items:center;font-size:.84rem;color:var(--slate)}
+.badge{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .6rem;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--linen);color:var(--slate)}
+.badge.on{background:#dff3ea;color:var(--ok)}
+.badge.soon{background:#fbefdc;color:var(--warn)}
+.ann-actions{display:flex;align-items:center;gap:.4rem}
+.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:1rem}
+.template{text-align:left;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;padding:1rem;cursor:pointer}
+.template:hover{border-color:var(--azure)}
+.template strong{display:block;color:var(--navy);margin:.4rem 0 .2rem}
+.template span{font-size:.86rem;color:var(--slate)}
+.template svg{width:26px;height:26px;color:var(--ocean)}
+
+/* Fenêtres */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(6,20,32,.5)}
+.modal-box{width:min(1040px,100%);max-height:calc(100vh - 2rem);display:flex;flex-direction:column;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
+.modal-box.narrow{width:min(520px,100%)}
+.modal-head{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+.modal-head h2{flex:1;font-size:1.25rem}
+.modal-body{overflow:auto;padding:1.25rem}
+.modal-foot{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem;padding:.9rem 1.25rem;border-top:1px solid var(--line);background:var(--mist)}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+.preview-wrap{position:sticky;top:0}
+.preview-frame{width:100%;height:520px;border:1px solid var(--line);border-radius:var(--radius);background:#f4f7f8}
+.photo-pick{display:flex;align-items:center;gap:.8rem}
+.photo-pick img{width:84px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+
+/* Éditeur de pages */
+.pages-view{display:flex;flex-direction:column;flex:1;min-height:0;padding:0;max-width:none}
+.pagebar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.75rem clamp(1rem,3vw,2rem);background:#fff;border-bottom:1px solid var(--line)}
+.pagebar select{width:auto;min-width:220px;flex:1;max-width:340px}
+.pagebar .grow{flex:1}
+.dirty{font-size:.84rem;font-weight:600;color:var(--warn)}
+.frame-wrap{position:relative;flex:1;min-height:420px;background:#dfe9ed}
+#pageFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.frame-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;color:var(--slate)}
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.6rem clamp(1rem,3vw,2rem);background:var(--navy);color:#fff;font-size:.88rem}
+.ctx .what{font-weight:600;margin-right:.4rem}
+.ctx .btn{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.18)}
+.ctx .btn:hover{background:rgba(255,255,255,.2)}
+.ctx .note{flex-basis:100%;color:var(--sky);font-size:.8rem}
+.tips{font-size:.86rem;color:var(--slate)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem}
+.gallery button{border:2px solid transparent;border-radius:10px;padding:0;background:var(--linen);cursor:pointer;overflow:hidden;aspect-ratio:4/3}
+.gallery button:hover{border-color:var(--azure)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.img-current{width:100%;max-height:260px;object-fit:contain;background:var(--linen);border-radius:var(--radius);margin-bottom:1rem}
+
+/* Rechercher / historique */
+.results{display:grid;gap:.6rem;margin-top:1rem}
+.result h3{font-family:var(--font-body);font-size:.98rem;font-weight:700}
+.result .snip{font-size:.85rem;color:var(--slate);margin:.35rem 0 0;word-break:break-word}
+.result mark{background:#fde9a8;color:inherit;padding:0 .1em;border-radius:3px}
+.hist{display:grid;gap:.6rem}
+.hist .card{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.hist .card div{flex:1;min-width:200px}
+.hist strong{display:block}
+.current-tag{font-size:.78rem;font-weight:700;color:var(--ok)}
+
+/* Messages */
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px);transform:translateX(-50%);z-index:200;max-width:min(560px,calc(100% - 2rem));padding:.8rem 1.1rem;border-radius:12px;background:var(--navy-deep);color:#fff;font-weight:500;box-shadow:var(--shadow)}
+.toast.err{background:var(--danger)}
+.busy{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(238,246,248,.8)}
+.busy div{display:flex;align-items:center;gap:.8rem;padding:1rem 1.3rem;background:#fff;border-radius:12px;box-shadow:var(--shadow);font-weight:600;color:var(--navy)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--linen);border-top-color:var(--navy);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:820px){
+  .editor-grid{grid-template-columns:1fr}
+  .preview-wrap{position:static}
+  .preview-frame{height:440px}
+  .top .brand span{display:none}
+  .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;height:var(--nav-h);padding:0 0 env(safe-area-inset-bottom);border-top:1px solid var(--line);border-bottom:0;justify-content:space-around;overflow:hidden}
+  .tabs button{flex-direction:column;gap:.15rem;padding:.5rem .2rem;font-size:.7rem;border-bottom:0;border-top:3px solid transparent;flex:1}
+  .tabs button[aria-selected=true]{border-top-color:var(--navy)}
+  .shell{padding-bottom:var(--nav-h)}
+  .ann{grid-template-columns:auto 1fr}
+  .ann-actions{grid-column:1/-1;justify-content:flex-end}
+  .modal{padding:0;align-items:stretch}
+  .modal-box{max-height:100%;border-radius:0}
+  .row{grid-template-columns:1fr}
+  .pagebar{gap:.45rem;padding:.6rem 1rem}
+  .pagebar select{max-width:none;flex-basis:100%}
+  .pagebar .grow,#openLive,.dirty{display:none!important}
+  .pagebar .btn{flex:1}
+  .ctx{flex-wrap:nowrap;overflow-x:auto;padding:.5rem 1rem;-webkit-overflow-scrolling:touch}
+  .ctx .what{white-space:nowrap}
+  .ctx .note{display:none!important}
+}
+@media (min-width:821px){.toast{bottom:24px}}
+</style>
+</head>
+<body>
+
+<!-- ================= CONNEXION ================= -->
+<section class="login" id="login" hidden>
+  <div class="login-card">
+    <h1>Gestion du site</h1>
+    <p class="muted">Mon Petit Coin de Bretagne — modifiez les textes, les photos et les annonces, puis publiez en un clic.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="tokenInput">Clé d'accès GitHub</label>
+        <input type="password" id="tokenInput" autocomplete="off" placeholder="github_pat_…" required>
+        <span class="hint">Elle reste enregistrée uniquement sur cet appareil.</span>
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Se connecter</button>
+      <p class="error" id="loginError" hidden></p>
+    </form>
+
+    <details class="help" style="margin-top:1.4rem">
+      <summary>Première fois ? Créer votre clé d'accès (5 minutes)</summary>
+      <ol class="steps">
+        <li>Connectez-vous à GitHub, puis ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création de clé</a>.</li>
+        <li><strong>Token name</strong> : « Gestion du site ». <strong>Expiration</strong> : la plus longue proposée.</li>
+        <li><strong>Repository access</strong> : « Only select repositories », puis choisissez <em>mon-petit-coin-de-bretagne</em>.</li>
+        <li><strong>Permissions → Repository permissions → Contents</strong> : « Read and write ».</li>
+        <li>Cliquez sur <strong>Generate token</strong>, copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessus.</li>
+      </ol>
+      <p class="small muted">Gardez cette clé pour vous : elle permet de modifier le site. Si vous la perdez, il suffit d'en créer une nouvelle.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= APPLICATION ================= -->
+<div class="shell" id="shell" hidden>
+  <header class="top">
+    <div class="brand">Mon Petit Coin de Bretagne<span>Gestion du site</span></div>
+    <div class="spacer"></div>
+    <span class="live" id="liveStatus" hidden></span>
+    <a class="btn btn-sm btn-ghost" style="color:#fff" id="siteLink" href="/" target="_blank" rel="noopener">Voir le site ↗</a>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="annonces" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Annonces</button>
+    <button role="tab" data-tab="pages" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Pages</button>
+    <button role="tab" data-tab="remplacer" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Remplacer</button>
+    <button role="tab" data-tab="historique" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>Historique</button>
+    <button role="tab" data-tab="reglages" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button>
+  </nav>
+
+  <!-- ===== Annonces ===== -->
+  <section class="view" data-view="annonces">
+    <div class="view-head">
+      <div>
+        <h2>Annonces</h2>
+        <p class="muted">Pop-ups d'événement et bandeaux d'information affichés sur le site.</p>
+      </div>
+      <button class="btn btn-primary" id="newAnnonce">+ Nouvelle annonce</button>
+    </div>
+    <div class="ann-list" id="annList"></div>
+  </section>
+
+  <!-- ===== Pages ===== -->
+  <section class="view pages-view" data-view="pages" hidden>
+    <div class="pagebar">
+      <select id="pageSelect" aria-label="Page à modifier"></select>
+      <button class="btn btn-sm btn-outline" id="photosBtn" disabled>Photos de la page</button>
+      <a class="btn btn-sm btn-ghost" id="openLive" target="_blank" rel="noopener">Voir en ligne ↗</a>
+      <span class="grow"></span>
+      <span class="dirty" id="dirtyFlag" hidden>Modifications non publiées</span>
+      <button class="btn btn-sm btn-outline" id="discardBtn" disabled>Annuler</button>
+      <button class="btn btn-sm btn-primary" id="publishPage" disabled>Publier</button>
+    </div>
+    <div class="ctx" id="ctxBar" hidden>
+      <span class="what" id="ctxWhat"></span>
+      <button class="btn btn-sm" data-act="bold" title="Gras"><b>G</b></button>
+      <button class="btn btn-sm" data-act="italic" title="Italique"><i>I</i></button>
+      <button class="btn btn-sm" data-act="link">Lien</button>
+      <button class="btn btn-sm" data-act="dup">Dupliquer</button>
+      <button class="btn btn-sm" data-act="up" title="Monter">↑</button>
+      <button class="btn btn-sm" data-act="down" title="Descendre">↓</button>
+      <button class="btn btn-sm" data-act="del">Supprimer</button>
+      <span class="note" id="ctxNote" hidden></span>
+    </div>
+    <div class="frame-wrap">
+      <iframe id="pageFrame" title="Page en cours de modification"></iframe>
+      <div class="frame-msg" id="frameMsg"><div><h3>Choisissez une page</h3><p>Touchez ensuite un texte pour le modifier, ou une photo pour la remplacer.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Rechercher / remplacer ===== -->
+  <section class="view" data-view="remplacer" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Rechercher et remplacer</h2>
+        <p class="muted">Pour changer un texte présent sur plusieurs pages en une fois (numéro de téléphone, année, horaire…).</p>
+      </div>
+    </div>
+    <form class="card" id="searchForm">
+      <div class="row">
+        <div class="field"><label for="findInput">Rechercher</label><input type="text" id="findInput" required placeholder="ex. 07 50 63 09 46"></div>
+        <div class="field"><label for="replaceInput">Remplacer par</label><input type="text" id="replaceInput" placeholder="nouveau texte"></div>
+      </div>
+      <button class="btn btn-outline" type="submit">Chercher sur tout le site</button>
+    </form>
+    <div id="searchResults"></div>
+  </section>
+
+  <!-- ===== Historique ===== -->
+  <section class="view" data-view="historique" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Historique</h2>
+        <p class="muted">Chaque publication est conservée. Vous pouvez revenir à une version précédente du site à tout moment.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="reloadHist">Actualiser</button>
+    </div>
+    <div class="hist" id="histList"></div>
+  </section>
+
+  <!-- ===== Réglages ===== -->
+  <section class="view" data-view="reglages" hidden>
+    <div class="view-head"><div><h2>Réglages</h2></div></div>
+    <div class="card" style="margin-bottom:1rem">
+      <h3>Compte</h3>
+      <p id="accountInfo" class="muted">…</p>
+      <button class="btn btn-danger btn-sm" id="logoutBtn">Se déconnecter de cet appareil</button>
+    </div>
+    <div class="card" style="margin-bottom:1rem">
+      <h3>Comment ça marche</h3>
+      <p class="small">Vos modifications sont enregistrées dans le dossier du site sur GitHub (<a id="repoLink" target="_blank" rel="noopener"></a>). Netlify détecte chaque enregistrement et met le site à jour automatiquement, en général en moins d'une minute.</p>
+      <p class="small">Les textes communs à toutes les pages (menu, pied de page, téléphone) se modifient page par page, ou d'un coup avec l'onglet <strong>Remplacer</strong>.</p>
+      <p class="small">Le guide des activités de la page « Le Morbihan » est généré automatiquement et ne se modifie pas ici.</p>
+    </div>
+    <div class="card">
+      <h3>Liens utiles</h3>
+      <p class="small"><a href="https://app.netlify.com/projects/mon-petit-coin-de-bretagne" target="_blank" rel="noopener">Tableau de bord Netlify</a> · <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Vos clés d'accès GitHub</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= FENÊTRES ================= -->
+<div class="modal" id="annModal" hidden role="dialog" aria-modal="true" aria-labelledby="annModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="annModalTitle">Annonce</h2>
+      <button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="annTemplates"></div>
+      <div class="editor-grid" id="annEditor">
+        <form id="annForm" autocomplete="off">
+          <div class="field">
+            <span class="label">Type d'annonce</span>
+            <div class="seg">
+              <label><input type="radio" name="type" value="popup"> Pop-up (fenêtre)</label>
+              <label><input type="radio" name="type" value="bandeau"> Bandeau en haut de page</label>
+            </div>
+          </div>
+          <div class="field" data-only="popup">
+            <label for="fTitre">Titre</label>
+            <input type="text" id="fTitre" name="titre" maxlength="90" placeholder="ex. Soirée crêpes au jardin">
+          </div>
+          <div class="field">
+            <label for="fTexte">Message</label>
+            <textarea id="fTexte" name="texte" maxlength="600" placeholder="ex. Le samedi 14 juin, venez partager un moment convivial…"></textarea>
+          </div>
+          <div class="field" data-only="popup">
+            <span class="label">Photo (facultatif)</span>
+            <div class="photo-pick">
+              <img id="fImgPrev" alt="" hidden>
+              <label class="btn btn-outline btn-sm" for="fImage">Choisir une photo</label>
+              <input type="file" id="fImage" accept="image/*" hidden>
+              <button type="button" class="btn btn-ghost btn-sm" id="fImgRemove" hidden>Retirer</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="fBtnTexte">Texte du bouton</label><input type="text" id="fBtnTexte" name="btnTexte" maxlength="40" placeholder="ex. Réserver"></div>
+            <div class="field"><label for="fBtnLien">Lien du bouton</label><input type="text" id="fBtnLien" name="btnLien" list="pageLinks" placeholder="/contact.html"></div>
+          </div>
+          <datalist id="pageLinks"></datalist>
+          <div class="row">
+            <div class="field"><label for="fDebut">Afficher à partir du</label><input type="date" id="fDebut" name="debut"><span class="hint">Vide = dès maintenant</span></div>
+            <div class="field"><label for="fFin">Jusqu'au (inclus)</label><input type="date" id="fFin" name="fin"><span class="hint">Vide = sans date de fin</span></div>
+          </div>
+          <div class="field">
+            <span class="label">Où l'afficher</span>
+            <div class="seg">
+              <label><input type="radio" name="pages" value="toutes"> Toutes les pages</label>
+              <label><input type="radio" name="pages" value="accueil"> Page d'accueil seulement</label>
+            </div>
+          </div>
+          <div class="row" data-only="popup">
+            <div class="field">
+              <label for="fFreq">Fréquence</label>
+              <select id="fFreq" name="frequence">
+                <option value="visite">Une fois par visite</option>
+                <option value="une-fois">Une seule fois par visiteur</option>
+                <option value="toujours">À chaque page vue</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fDelai">Apparition</label>
+              <select id="fDelai" name="delai">
+                <option value="0">Immédiate</option>
+                <option value="2">Après 2 secondes</option>
+                <option value="5">Après 5 secondes</option>
+                <option value="10">Après 10 secondes</option>
+              </select>
+            </div>
+          </div>
+          <label class="switch"><input type="checkbox" name="actif" id="fActif"><span class="track"></span> Annonce active</label>
+          <p class="error" id="annError" hidden></p>
+        </form>
+        <div class="preview-wrap">
+          <p class="label small" style="font-weight:600;color:var(--navy);margin:0 0 .4rem">Aperçu</p>
+          <iframe class="preview-frame" id="annPreview" title="Aperçu de l'annonce"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot" id="annFoot">
+      <button class="btn btn-ghost" data-close>Annuler</button>
+      <button class="btn btn-primary" id="annSave">Enregistrer et publier</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="imgModal" hidden role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+  <div class="modal-box narrow">
+    <div class="modal-head"><h2 id="imgModalTitle">Photo</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
+    <div class="modal-body">
+      <img class="img-current" id="imgCurrent" alt="">
+      <div class="field">
+        <span class="label">Nouvelle photo</span>
+        <label class="btn btn-outline" for="imgFile">Choisir une photo…</label>
+        <input type="file" id="imgFile" accept="image/*" hidden>
+        <span class="hint">La photo est automatiquement redimensionnée et allégée pour le web.</span>
+      </div>
+      <div class="field">
+        <label for="imgAlt">Description de la photo</label>
+        <input type="text" id="imgAlt" placeholder="ex. La piscine intérieure chauffée">
+        <span class="hint">Lue par Google et par les personnes malvoyantes.</span>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" data-close>Annuler</button><button class="btn btn-primary" id="imgApply">Appliquer</button></div>
+  </div>
+</div>
+
+<div class="modal" id="galleryModal" hidden role="dialog" aria-modal="true" aria-labelledby="galTitle">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="galTitle">Photos de la page</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
+    <div class="modal-body"><p class="small muted" style="margin-top:0">Choisissez la photo à remplacer.</p><div class="gallery" id="galleryGrid"></div></div>
+  </div>
+</div>
+
+<div class="modal" id="linkModal" hidden role="dialog" aria-modal="true" aria-labelledby="linkTitle">
+  <div class="modal-box narrow">
+    <div class="modal-head"><h2 id="linkTitle">Lien</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label for="linkInput">Adresse du lien</label><input type="text" id="linkInput" list="pageLinks" placeholder="contact.html ou https://…"><span class="hint">Une page du site, une adresse web, <code>tel:</code> ou <code>mailto:</code>.</span></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-danger" id="linkRemove">Retirer le lien</button><span style="flex:1"></span><button class="btn btn-ghost" data-close>Annuler</button><button class="btn btn-primary" id="linkApply">Appliquer</button></div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-box narrow">
+    <div class="modal-head"><h2 id="confirmTitle">Confirmer</h2></div>
+    <div class="modal-body"><p id="confirmText" style="margin:0"></p></div>
+    <div class="modal-foot"><button class="btn btn-ghost" id="confirmNo">Annuler</button><button class="btn btn-primary" id="confirmYes">Confirmer</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+<div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyText">Un instant…</span></div></div>
+
+<script>
+(function () {
+"use strict";
+
+/* ============================ Configuration ============================ */
+var CFG = {
+  owner: "Valentin-mttrd",
+  repo: "mon-petit-coin-de-bretagne",
+  branch: "main",
+  site: "https://www.monpetitcoindebretagne.com"
+};
+var TOKEN_KEY = "mpcb-admin-token";
+var PAGES = [
+  ["index.html", "Accueil"],
+  ["chambres/index.html", "Nos chambres"],
+  ["chambres/citadelle.html", "Chambre Citadelle"],
+  ["chambres/petite-mer.html", "Chambre Petite Mer"],
+  ["chambres/grande-plage.html", "Chambre Grande Plage"],
+  ["chambres/babord.html", "Suite Bâbord"],
+  ["chambres/tribord.html", "Suite Tribord"],
+  ["piscine.html", "Piscine"],
+  ["petit-dejeuner.html", "Petit-déjeuner"],
+  ["jardin.html", "Le jardin"],
+  ["le-morbihan.html", "Le Morbihan"],
+  ["avis.html", "Avis clients"],
+  ["tarifs.html", "Tarifs"],
+  ["informations-pratiques.html", "Informations pratiques"],
+  ["contact.html", "Contact & réservation"],
+  ["mentions-legales.html", "Mentions légales"]
+];
+var ANN_PATH = "content/annonces.json";
+var PUB_PATH = "admin/derniere-publication.json";
+
+/* ============================ Outils ============================ */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function pageLabel(p) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i][0] === p) return PAGES[i][1]; return p; }
+function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function frDate(iso) { if (!iso) return ""; var d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
+function frDateTime(iso) { var d = new Date(iso); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+function stamp() { var d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "-" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + String(d.getSeconds()).padStart(2, "0"); }
+function uid() { return "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+var toastTimer;
+function toast(msg, isErr) {
+  var t = $("#toast");
+  t.textContent = msg;
+  t.className = "toast" + (isErr ? " err" : "");
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.hidden = true; }, isErr ? 7000 : 4200);
+}
+function busy(on, text) { $("#busy").hidden = !on; if (text) $("#busyText").textContent = text; }
+
+function openModal(id) { var m = $("#" + id); m.hidden = false; var f = m.querySelector("input,select,textarea,button:not([data-close])"); if (f && id !== "annModal") setTimeout(function () { f.focus(); }, 30); }
+function closeModal(id) { $("#" + id).hidden = true; }
+function requestClose(m) {
+  if (m.id === "annModal" && window.Ann && Ann.dirty) {
+    confirmBox("Abandonner l'annonce", "Vos modifications sur cette annonce ne seront pas enregistrées.", "Abandonner", true).then(function (ok) { if (ok) { Ann.dirty = false; m.hidden = true; } });
+    return;
+  }
+  m.hidden = true;
+}
+$$("[data-close]").forEach(function (b) { b.addEventListener("click", function () { requestClose(b.closest(".modal")); }); });
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  var open = $$(".modal").filter(function (m) { return !m.hidden; }).pop();
+  if (open && open.id !== "confirmModal") requestClose(open);
+});
+
+function confirmBox(title, text, yesLabel, danger) {
+  return new Promise(function (resolve) {
+    $("#confirmTitle").textContent = title;
+    $("#confirmText").textContent = text;
+    var yes = $("#confirmYes"), no = $("#confirmNo");
+    yes.textContent = yesLabel || "Confirmer";
+    yes.className = "btn " + (danger ? "btn-danger" : "btn-primary");
+    openModal("confirmModal");
+    function done(v) { closeModal("confirmModal"); yes.onclick = no.onclick = null; resolve(v); }
+    yes.onclick = function () { done(true); };
+    no.onclick = function () { done(false); };
+  });
+}
+
+function friendlyError(e) {
+  if (!e) return "Une erreur est survenue.";
+  if (e.status === 401) return "Clé d'accès refusée : elle a peut-être expiré. Reconnectez-vous depuis les Réglages.";
+  if (e.status === 403 || e.status === 404) return "Accès refusé au dossier du site. Vérifiez que la clé a bien la permission « Contents : Read and write ».";
+  if (e.status === 409 || e.status === 422) return "Le site a été modifié entre-temps. Rechargez la page et recommencez.";
+  if (e instanceof TypeError) return "Connexion impossible. Vérifiez votre accès à Internet.";
+  return e.message || "Une erreur est survenue.";
+}
+
+/* Encodage base64 sûr pour l'UTF-8 */
+function b64(str) { var bytes = new TextEncoder().encode(str), bin = ""; for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
+
+/* ============================ GitHub ============================ */
+var GH = {
+  token: null,
+  repo: function (p) { return "/repos/" + CFG.owner + "/" + CFG.repo + p; },
+  req: function (path, opts) {
+    opts = opts || {};
+    var accept = opts.accept || "application/vnd.github+json";
+    var headers = { Accept: accept, "X-GitHub-Api-Version": "2022-11-28" };
+    if (this.token) headers.Authorization = "Bearer " + this.token;
+    if (opts.body) headers["Content-Type"] = "application/json";
+    return fetch("https://api.github.com" + path, {
+      method: opts.method || "GET", headers: headers, cache: "no-store",
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          var err = new Error(j.message || ("Erreur " + r.status)); err.status = r.status; throw err;
+        });
+      }
+      if (accept.indexOf("raw") !== -1) return r.text();
+      return r.status === 204 ? null : r.json();
+    });
+  },
+  getText: function (path) {
+    var p = path.split("/").map(encodeURIComponent).join("/");
+    return this.req(this.repo("/contents/" + p + "?ref=" + encodeURIComponent(CFG.branch)), { accept: "application/vnd.github.raw+json" });
+  },
+  head: function () {
+    var self = this;
+    return self.req(self.repo("/git/ref/heads/" + CFG.branch)).then(function (ref) {
+      return self.req(self.repo("/git/commits/" + ref.object.sha)).then(function (c) { return { sha: ref.object.sha, tree: c.tree.sha }; });
+    });
+  },
+  tree: function (sha) { return this.req(this.repo("/git/trees/" + sha + "?recursive=1")); },
+  /* Un seul enregistrement (commit) pour tous les fichiers -> une seule mise en ligne */
+  commit: function (files, message, opt) {
+    var self = this; opt = opt || {};
+    return self.head().then(function (head) {
+      return Promise.all(files.map(function (f) {
+        var body = f.base64 != null ? { content: f.base64, encoding: "base64" } : { content: b64(f.text), encoding: "base64" };
+        return self.req(self.repo("/git/blobs"), { method: "POST", body: body }).then(function (blob) {
+          return { path: f.path, mode: "100644", type: "blob", sha: blob.sha };
+        });
+      })).then(function (entries) {
+        return self.req(self.repo("/git/trees"), { method: "POST", body: { base_tree: opt.baseTree || head.tree, tree: entries.concat(opt.extra || []) } });
+      }).then(function (tree) {
+        return self.req(self.repo("/git/commits"), { method: "POST", body: { message: message, tree: tree.sha, parents: [head.sha] } });
+      }).then(function (commit) {
+        return self.req(self.repo("/git/refs/heads/" + CFG.branch), { method: "PATCH", body: { sha: commit.sha } }).then(function () { return commit.sha; });
+      });
+    });
+  }
+};
+
+/* Publication + suivi de la mise en ligne */
+var liveTimer;
+function publish(files, message, opt) {
+  var id = uid();
+  files = files.concat([{ path: PUB_PATH, text: JSON.stringify({ id: id, date: new Date().toISOString(), message: message }, null, 2) + "\n" }]);
+  busy(true, "Publication en cours…");
+  return GH.commit(files, message, opt).then(function () {
+    busy(false);
+    watchLive(id);
+    return true;
+  }).catch(function (e) {
+    busy(false);
+    toast(friendlyError(e), true);
+    throw e;
+  });
+}
+function sameSite() {
+  return location.protocol.indexOf("http") === 0 && (location.hostname.indexOf("monpetitcoindebretagne") !== -1 || /netlify\.app$/.test(location.hostname) || location.hostname === "localhost" || location.hostname === "127.0.0.1");
+}
+function setLive(cls, text) { var el = $("#liveStatus"); el.hidden = false; el.className = "live " + cls; el.textContent = text; }
+function watchLive(id) {
+  clearInterval(liveTimer);
+  if (!sameSite()) { setLive("ok", "Publié"); toast("Enregistré ✓ Le site sera à jour d'ici une minute environ."); return; }
+  setLive("wait", "Mise en ligne…");
+  toast("Enregistré ✓ Mise en ligne en cours (environ une minute).");
+  var tries = 0;
+  liveTimer = setInterval(function () {
+    tries++;
+    fetch("/" + PUB_PATH + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && j.id === id) { clearInterval(liveTimer); setLive("ok", "En ligne ✓"); toast("C'est en ligne ✓"); }
+    }).catch(function () {});
+    if (tries > 48) { clearInterval(liveTimer); setLive("warn", "Mise en ligne lente"); toast("La mise en ligne prend plus de temps que prévu. Vérifiez le tableau de bord Netlify si cela persiste.", true); }
+  }, 5000);
+}
+
+/* ============================ Images ============================ */
+function compressImage(file, maxSide, quality) {
+  maxSide = maxSide || 1800; quality = quality || 0.82;
+  var load = window.createImageBitmap ? createImageBitmap(file) : Promise.reject();
+  return load.catch(function () {
+    return new Promise(function (res, rej) {
+      var img = new Image(); img.onload = function () { res(img); }; img.onerror = function () { rej(new Error("Ce fichier n'est pas une image lisible.")); };
+      img.src = URL.createObjectURL(file);
+    });
+  }).then(function (src) {
+    var w = src.width, h = src.height, s = Math.min(1, maxSide / Math.max(w, h));
+    w = Math.round(w * s); h = Math.round(h * s);
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(src, 0, 0, w, h);
+    var dataUrl = c.toDataURL("image/jpeg", quality);
+    return { dataUrl: dataUrl, base64: dataUrl.split(",")[1], width: w, height: h };
+  });
+}
+
+/* ============================ Connexion ============================ */
+function showLogin(msg) {
+  $("#shell").hidden = true; $("#login").hidden = false;
+  var e = $("#loginError"); e.hidden = !msg; e.textContent = msg || "";
+}
+function startApp() {
+  $("#login").hidden = true; $("#shell").hidden = false;
+  $("#siteLink").href = sameSite() ? "/" : CFG.site;
+  $("#repoLink").href = "https://github.com/" + CFG.owner + "/" + CFG.repo;
+  $("#repoLink").textContent = CFG.owner + "/" + CFG.repo;
+  $("#pageLinks").innerHTML = PAGES.map(function (p) { return '<option value="/' + p[0] + '">' + esc(p[1]) + "</option>"; }).join("");
+  GH.req("/user").then(function (u) { $("#accountInfo").textContent = "Connecté en tant que " + (u.name || u.login) + " (" + u.login + ")."; }).catch(function () {});
+  showTab("annonces");
+}
+$("#loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var tok = $("#tokenInput").value.trim();
+  if (!tok) return;
+  GH.token = tok;
+  busy(true, "Vérification de la clé…");
+  GH.req(GH.repo("")).then(function (repo) {
+    busy(false);
+    if (repo.permissions && repo.permissions.push === false) throw Object.assign(new Error("Cette clé ne permet pas de modifier le site (droits en lecture seule)."), { status: 0 });
+    try { localStorage.setItem(TOKEN_KEY, tok); } catch (err) {}
+    $("#tokenInput").value = "";
+    startApp();
+  }).catch(function (err) {
+    busy(false); GH.token = null;
+    showLogin(err.status === 0 ? err.message : err.status === 401 ? "Cette clé n'est pas valide. Vérifiez qu'elle a été copiée en entier." : friendlyError(err));
+  });
+});
+$("#logoutBtn").addEventListener("click", function () {
+  confirmBox("Se déconnecter", "La clé d'accès sera oubliée sur cet appareil. Vous pourrez vous reconnecter avec la même clé.", "Se déconnecter", true).then(function (ok) {
+    if (!ok) return;
+    try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    GH.token = null; showLogin();
+  });
+});
+
+/* ============================ Onglets ============================ */
+var currentTab = null;
+function showTab(name) {
+  if (currentTab === "pages" && name !== "pages" && Editor.isDirty()) {
+    confirmBox("Modifications non publiées", "Vous avez des modifications non publiées sur cette page. Les abandonner ?", "Abandonner", true).then(function (ok) { if (ok) { Editor.reset(); showTab(name); } });
+    return;
+  }
+  currentTab = name;
+  $$(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
+  $$("[data-view]").forEach(function (v) { v.hidden = v.dataset.view !== name; });
+  if (name === "annonces") Ann.load();
+  if (name === "pages") Editor.init();
+  if (name === "historique") Hist.load();
+  window.scrollTo(0, 0);
+}
+$$(".tabs button").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); }); });
+
+/* ============================ ANNONCES ============================ */
+var ICONS = {
+  popup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M8 14h8"/></svg>',
+  bandeau: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="5" rx="1.5"/><path d="M2 14h20M2 18h14"/></svg>',
+  promo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>'
+};
+var TEMPLATES = [
+  { key: "event", icon: ICONS.popup, title: "Pop-up d'événement", desc: "Une fenêtre avec photo, texte et bouton : soirée, marché, fête…", data: { type: "popup", bouton: { texte: "Réserver", lien: "/contact.html" }, frequence: "visite", delai: 2 } },
+  { key: "info", icon: ICONS.bandeau, title: "Bandeau d'information", desc: "Une bande discrète en haut du site : complet, fermeture, nouveauté…", data: { type: "bandeau", bouton: { texte: "", lien: "" } } },
+  { key: "promo", icon: ICONS.promo, title: "Offre spéciale", desc: "Mettre en avant une offre ou une période creuse.", data: { type: "popup", bouton: { texte: "Voir les tarifs", lien: "/tarifs.html" }, frequence: "une-fois", delai: 5 } }
+];
+
+var Ann = window.Ann = {
+  data: { version: 1, annonces: [] },
+  loaded: false,
+  editing: null,       // copie de l'annonce en cours de modification
+  pendingImage: null,  // { base64, dataUrl } en attente d'envoi
+
+  load: function () {
+    var self = this;
+    if (!self.loaded) $("#annList").innerHTML = '<div class="card empty"><span class="spin" style="display:inline-block"></span></div>';
+    return GH.getText(ANN_PATH).then(function (txt) {
+      try { self.data = JSON.parse(txt); } catch (e) { self.data = { version: 1, annonces: [] }; }
+    }).catch(function (e) {
+      if (e.status === 404) { self.data = { version: 1, annonces: [] }; return; }
+      throw e;
+    }).then(function () {
+      if (!Array.isArray(self.data.annonces)) self.data.annonces = [];
+      self.loaded = true; self.render();
+    }).catch(function (e) {
+      $("#annList").innerHTML = '<div class="card empty"><h3>Impossible de charger les annonces</h3><p>' + esc(friendlyError(e)) + "</p></div>";
+      if (e.status === 401) showLogin("Votre clé d'accès a expiré ou a été supprimée. Reconnectez-vous.");
+    });
+  },
+
+  status: function (a) {
+    var t = today();
+    if (!a.actif) return ["Désactivée", ""];
+    if (a.fin && t > a.fin) return ["Terminée", ""];
+    if (a.debut && t < a.debut) return ["Programmée", "soon"];
+    return ["En ligne", "on"];
+  },
+
+  render: function () {
+    var self = this, list = self.data.annonces;
+    if (!list.length) {
+      $("#annList").innerHTML = '<div class="card empty"><h3>Aucune annonce pour le moment</h3><p>Créez un pop-up pour un événement ou un bandeau d\'information.</p><button class="btn btn-primary" data-new>+ Nouvelle annonce</button></div>';
+      $("#annList [data-new]").addEventListener("click", function () { self.open(null); });
+      return;
+    }
+    var livePopups = list.filter(function (a) { return a.type !== "bandeau" && self.status(a)[1] === "on"; });
+    $("#annList").innerHTML = (livePopups.length > 1 ? '<p class="small muted" style="margin:0">Plusieurs pop-ups sont en ligne : seul le premier de la liste s\'affiche aux visiteurs.</p>' : "") +
+      list.map(function (a, i) {
+        var st = self.status(a);
+        var period = a.debut && a.fin ? "Du " + frDate(a.debut) + " au " + frDate(a.fin) : a.debut ? "À partir du " + frDate(a.debut) : a.fin ? "Jusqu'au " + frDate(a.fin) : "Sans limite de date";
+        var thumb = a.image ? '<img src="' + esc(sameSite() ? a.image : CFG.site + a.image) + '" alt="">' : (a.type === "bandeau" ? ICONS.bandeau : ICONS.popup);
+        return '<div class="card ann" data-i="' + i + '">' +
+          '<div class="ann-thumb">' + thumb + "</div>" +
+          "<div><h3>" + esc(a.type === "bandeau" ? (a.texte || "Bandeau").slice(0, 80) : (a.titre || "Sans titre")) + "</h3>" +
+          '<div class="meta"><span class="badge ' + st[1] + '">' + st[0] + "</span><span>" + (a.type === "bandeau" ? "Bandeau" : "Pop-up") + "</span><span>" + period + "</span>" + (a.pages === "accueil" ? "<span>Accueil seulement</span>" : "") + "</div></div>" +
+          '<div class="ann-actions">' +
+          '<label class="switch" title="Activer / désactiver"><input type="checkbox" data-toggle ' + (a.actif ? "checked" : "") + '><span class="track"></span></label>' +
+          '<button class="btn btn-outline btn-sm" data-edit>Modifier</button>' +
+          '<button class="btn btn-ghost btn-sm" data-del aria-label="Supprimer">Supprimer</button>' +
+          "</div></div>";
+      }).join("");
+    $$("#annList .ann").forEach(function (row) {
+      var i = Number(row.dataset.i), a = self.data.annonces[i];
+      row.querySelector("[data-edit]").addEventListener("click", function () { self.open(i); });
+      row.querySelector("[data-toggle]").addEventListener("change", function (e) {
+        var on = e.target.checked;
+        self.saveList(function (list) { list[i].actif = on; }, (on ? "Activation" : "Désactivation") + " de l'annonce « " + (a.titre || a.texte || "").slice(0, 50) + " »").catch(function () { e.target.checked = !on; });
+      });
+      row.querySelector("[data-del]").addEventListener("click", function () {
+        confirmBox("Supprimer l'annonce", "« " + (a.titre || a.texte || "Annonce") + " » sera retirée du site.", "Supprimer", true).then(function (ok) {
+          if (ok) self.saveList(function (list) { list.splice(i, 1); }, "Suppression de l'annonce « " + (a.titre || a.texte || "").slice(0, 50) + " »");
+        });
+      });
+    });
+  },
+
+  saveList: function (mutate, message, extraFiles) {
+    var self = this;
+    var copy = JSON.parse(JSON.stringify(self.data));
+    mutate(copy.annonces);
+    var files = [{ path: ANN_PATH, text: JSON.stringify(copy, null, 2) + "\n" }].concat(extraFiles || []);
+    return publish(files, "Admin : " + message).then(function () { self.data = copy; self.render(); });
+  },
+
+  open: function (index) {
+    var self = this;
+    self.index = index;
+    self.pendingImage = null;
+    self.dirty = false;
+    var isNew = index == null;
+    $("#annModalTitle").textContent = isNew ? "Nouvelle annonce" : "Modifier l'annonce";
+    $("#annError").hidden = true;
+    if (isNew) {
+      $("#annTemplates").innerHTML = '<p class="muted" style="margin-top:0">Que voulez-vous créer ?</p><div class="templates">' +
+        TEMPLATES.map(function (t) { return '<button type="button" class="template" data-t="' + t.key + '">' + t.icon + "<strong>" + t.title + "</strong><span>" + t.desc + "</span></button>"; }).join("") + "</div>";
+      $("#annTemplates").hidden = false; $("#annEditor").hidden = true; $("#annFoot").hidden = true;
+      $$("#annTemplates .template").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var t = TEMPLATES.filter(function (x) { return x.key === b.dataset.t; })[0];
+          self.edit(Object.assign({ id: uid(), actif: true, type: "popup", titre: "", texte: "", image: "", bouton: { texte: "", lien: "" }, debut: "", fin: "", pages: "toutes", frequence: "visite", delai: 2 }, JSON.parse(JSON.stringify(t.data))));
+        });
+      });
+    } else {
+      self.edit(JSON.parse(JSON.stringify(self.data.annonces[index])));
+    }
+    openModal("annModal");
+  },
+
+  edit: function (a) {
+    this.editing = a;
+    $("#annTemplates").hidden = true; $("#annEditor").hidden = false; $("#annFoot").hidden = false;
+    var f = $("#annForm");
+    f.querySelector('[name=type][value="' + (a.type === "bandeau" ? "bandeau" : "popup") + '"]').checked = true;
+    f.querySelector('[name=pages][value="' + (a.pages === "accueil" ? "accueil" : "toutes") + '"]').checked = true;
+    $("#fTitre").value = a.titre || "";
+    $("#fTexte").value = a.texte || "";
+    $("#fBtnTexte").value = (a.bouton && a.bouton.texte) || "";
+    $("#fBtnLien").value = (a.bouton && a.bouton.lien) || "";
+    $("#fDebut").value = a.debut || "";
+    $("#fFin").value = a.fin || "";
+    $("#fFreq").value = a.frequence || "visite";
+    $("#fDelai").value = String(a.delai != null ? a.delai : 2);
+    if (!$("#fDelai").value) $("#fDelai").value = "2";
+    $("#fActif").checked = !!a.actif;
+    this.showImage(a.image ? (sameSite() ? a.image : CFG.site + a.image) : "");
+    this.sync();
+    setTimeout(function () { (a.type === "bandeau" ? $("#fTexte") : $("#fTitre")).focus(); }, 50);
+  },
+
+  showImage: function (src) {
+    $("#fImgPrev").hidden = !src; if (src) $("#fImgPrev").src = src;
+    $("#fImgRemove").hidden = !src;
+  },
+
+  readForm: function () {
+    var a = this.editing, f = $("#annForm");
+    a.type = f.querySelector("[name=type]:checked").value;
+    a.pages = f.querySelector("[name=pages]:checked").value;
+    a.titre = $("#fTitre").value.trim();
+    a.texte = $("#fTexte").value.trim();
+    a.bouton = { texte: $("#fBtnTexte").value.trim(), lien: $("#fBtnLien").value.trim() };
+    a.debut = $("#fDebut").value; a.fin = $("#fFin").value;
+    a.frequence = $("#fFreq").value; a.delai = Number($("#fDelai").value);
+    a.actif = $("#fActif").checked;
+    return a;
+  },
+
+  sync: function () {
+    var a = this.readForm();
+    $$("[data-only=popup]", $("#annForm")).forEach(function (el) { el.hidden = a.type === "bandeau"; });
+    var p = JSON.parse(JSON.stringify(a));
+    p.actif = true; p.debut = ""; p.fin = ""; p.pages = "toutes"; p.frequence = "toujours"; p.delai = 0;
+    if (this.pendingImage) p.image = this.pendingImage.dataUrl;
+    else if (p.image && !sameSite()) p.image = CFG.site + p.image;
+    if (p.type !== "bandeau" && !p.titre) p.titre = "Titre de votre annonce";
+    if (p.type === "bandeau" && !p.texte) p.texte = "Le texte de votre bandeau apparaîtra ici";
+    var base = sameSite() ? location.origin + "/" : CFG.site + "/";
+    var html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><base href="' + base + '"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="css/style.css">' +
+      "<style>body{margin:0;min-height:100vh;background:linear-gradient(180deg,#e3eef2,#eef6f8)} .fake{position:relative;height:64px;background:#fff;border-bottom:1px solid rgba(11,26,34,.1);display:flex;align-items:center;padding:0 1.25rem;font-family:Fraunces,serif;color:#0f3247;font-weight:600}</style>" +
+      '</head><body><div class="fake">Mon Petit Coin de Bretagne</div>' +
+      "<script>window.MPCB_ANNONCES_APERCU=" + JSON.stringify({ annonces: [p] }).replace(/</g, "\\u003c") + ";<\/script>" +
+      '<script src="js/annonces.js"><\/script></body></html>';
+    var fr = $("#annPreview");
+    clearTimeout(this.syncT);
+    this.syncT = setTimeout(function () { fr.srcdoc = html; }, 250);
+  },
+
+  validate: function (a) {
+    if (a.type !== "bandeau" && !a.titre) return "Indiquez un titre pour le pop-up.";
+    if (a.type === "bandeau" && !a.texte) return "Indiquez le texte du bandeau.";
+    if (a.debut && a.fin && a.fin < a.debut) return "La date de fin est avant la date de début.";
+    if (a.bouton.texte && !a.bouton.lien) return "Indiquez le lien du bouton (ex. /contact.html).";
+    return "";
+  },
+
+  save: function () {
+    var self = this, a = self.readForm();
+    var err = self.validate(a);
+    if (err) { $("#annError").textContent = err; $("#annError").hidden = false; return; }
+    var extra = [];
+    if (self.pendingImage) {
+      var path = "assets/annonces/" + a.id + "-" + stamp() + ".jpg";
+      extra.push({ path: path, base64: self.pendingImage.base64 });
+      a.image = "/" + path;
+    }
+    if (a.type === "bandeau") { a.image = a.image || ""; }
+    var isNew = self.index == null, idx = self.index;
+    self.saveList(function (list) { if (isNew) list.unshift(a); else list[idx] = a; },
+      (isNew ? "Nouvelle annonce" : "Modification de l'annonce") + " « " + (a.titre || a.texte).slice(0, 50) + " »", extra
+    ).then(function () { self.dirty = false; closeModal("annModal"); });
+  }
+};
+
+$("#newAnnonce").addEventListener("click", function () { Ann.open(null); });
+$("#annSave").addEventListener("click", function () { Ann.save(); });
+$("#annForm").addEventListener("input", function () { Ann.dirty = true; Ann.sync(); });
+$("#annForm").addEventListener("change", function () { Ann.dirty = true; Ann.sync(); });
+$("#annForm").addEventListener("submit", function (e) { e.preventDefault(); });
+$("#fImage").addEventListener("change", function (e) {
+  var file = e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  busy(true, "Préparation de la photo…");
+  compressImage(file, 1400, 0.8).then(function (img) {
+    busy(false); Ann.pendingImage = img; Ann.dirty = true; Ann.showImage(img.dataUrl); Ann.sync();
+  }).catch(function (err) { busy(false); toast(err.message || "Photo illisible.", true); });
+});
+$("#fImgRemove").addEventListener("click", function () { Ann.pendingImage = null; Ann.editing.image = ""; Ann.dirty = true; Ann.showImage(""); Ann.sync(); });
+
+/* ============================ ÉDITEUR DE PAGES ============================ */
+var TEXT_BLOCKS = "p,h1,h2,h3,h4,h5,h6,li,td,th,dt,dd,figcaption,caption,blockquote,summary,label,address,legend";
+var INLINE_TAGS = /^(SPAN|STRONG|EM|B|I|SMALL|SUP|SUB|ABBR|MARK|U|S|BR)$/;
+var ITEM_SEL = "tr,li,details,dt,dd,figure,blockquote,.card";
+
+var Editor = {
+  ready: false, page: null, doctype: "<!DOCTYPE html>", baseline: "", pending: {}, current: null, imgTarget: null,
+
+  init: function () {
+    var self = this;
+    if (self.ready) return;
+    self.ready = true;
+    var sel = $("#pageSelect");
+    sel.innerHTML = '<option value="">— Choisir une page —</option>' + PAGES.map(function (p) { return '<option value="' + p[0] + '">' + esc(p[1]) + "</option>"; }).join("");
+    sel.addEventListener("change", function () {
+      var v = sel.value;
+      if (self.isDirty()) {
+        confirmBox("Modifications non publiées", "Abandonner les modifications de la page « " + pageLabel(self.page) + " » ?", "Abandonner", true).then(function (ok) {
+          if (ok) self.load(v); else sel.value = self.page;
+        });
+      } else self.load(v);
+    });
+    $("#discardBtn").addEventListener("click", function () {
+      confirmBox("Annuler les modifications", "Revenir à la version en ligne de cette page ?", "Annuler mes modifications", true).then(function (ok) { if (ok) self.load(self.page); });
+    });
+    $("#publishPage").addEventListener("click", function () { self.publish(); });
+    $("#photosBtn").addEventListener("click", function () { self.openGallery(); });
+    $$("#ctxBar [data-act]").forEach(function (b) {
+      b.addEventListener("mousedown", function (e) { e.preventDefault(); }); // garder la sélection dans la page
+      b.addEventListener("click", function () { self.action(b.dataset.act); });
+    });
+    $("#imgFile").addEventListener("change", function (e) { self.pickImage(e); });
+    $("#imgApply").addEventListener("click", function () { self.applyImage(); });
+    $("#linkApply").addEventListener("click", function () { self.applyLink(false); });
+    $("#linkRemove").addEventListener("click", function () { self.applyLink(true); });
+  },
+
+  reset: function () {
+    this.baseline = ""; this.pending = {}; this.idoc = null; this.page = null; this.current = null;
+    $("#pageFrame").onload = null; $("#pageFrame").srcdoc = ""; $("#pageSelect").value = ""; $("#ctxBar").hidden = true; $("#photosBtn").disabled = true;
+    $("#frameMsg").hidden = false;
+    $("#frameMsg").innerHTML = "<div><h3>Choisissez une page</h3><p>Touchez ensuite un texte pour le modifier, ou une photo pour la remplacer.</p></div>";
+    this.updateDirty();
+  },
+
+  load: function (path) {
+    var self = this;
+    $("#ctxBar").hidden = true; self.current = null; self.pending = {};
+    if (!path) { self.reset(); $("#frameMsg").hidden = false; return; }
+    self.page = path;
+    $("#pageSelect").value = path;
+    $("#openLive").href = (sameSite() ? "/" : CFG.site + "/") + path.replace(/(^|\/)index\.html$/, "$1");
+    $("#frameMsg").hidden = false;
+    $("#frameMsg").innerHTML = '<div><span class="spin" style="display:inline-block"></span><p>Chargement de la page…</p></div>';
+    GH.getText(path).then(function (raw) {
+      var m = raw.match(/^\s*(<!doctype[^>]*>)/i);
+      self.doctype = m ? m[1] : "<!DOCTYPE html>";
+      var doc = new DOMParser().parseFromString(raw, "text/html");
+      // Attributs écrits sans valeur dans le fichier d'origine (defer, hidden, data-nav-toggle…)
+      var bare = {}, tagRe = /<[a-zA-Z][^<>]*>/g, t;
+      while ((t = tagRe.exec(raw))) {
+        var inner = t[0].replace(/"[^"]*"|'[^']*'/g, '""').replace(/^<[a-zA-Z0-9-]+/, "").replace(/\/?>$/, "");
+        inner.split(/\s+/).forEach(function (tok) { if (/^[a-zA-Z_:][\w:.-]*$/.test(tok)) bare[tok.toLowerCase()] = 1; });
+      }
+      self.bareAttrs = Object.keys(bare);
+      self.rawHasNbspEntity = raw.indexOf("&nbsp;") !== -1;
+      self.crlf = raw.indexOf("\r\n") !== -1;
+      self.prepare(doc, path);
+      var fr = $("#pageFrame");
+      fr.onload = function () { self.attach(fr.contentDocument); $("#frameMsg").hidden = true; };
+      fr.srcdoc = self.doctype + "\n" + doc.documentElement.outerHTML;
+    }).catch(function (e) {
+      $("#frameMsg").innerHTML = "<div><h3>Impossible d'ouvrir la page</h3><p>" + esc(friendlyError(e)) + "</p></div>";
+    });
+  },
+
+  /* Prépare une copie inerte de la page : scripts désactivés, textes repérés */
+  prepare: function (doc, path) {
+    $$("script", doc).forEach(function (s) {
+      s.setAttribute("data-cms-type", s.hasAttribute("type") ? s.getAttribute("type") : "__none__");
+      s.setAttribute("type", "text/x-cms-off");
+    });
+    $$("details:not([open])", doc).forEach(function (d) { d.setAttribute("open", ""); d.setAttribute("data-cms-closed", ""); });
+    $$("[style],font", doc).forEach(function (s) { s.setAttribute("data-cms-keep", s.getAttribute("style") || ""); });
+
+    var roots = [];
+    var walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      var el = n.parentElement;
+      if (!el || el.closest("script,style,noscript,svg,select,option,textarea,template,iframe,button")) continue;
+      var root = el.closest(TEXT_BLOCKS);
+      if (!root) { root = el; while (root.parentElement && INLINE_TAGS.test(root.parentElement.tagName)) root = root.parentElement; }
+      if (root.querySelector("input,select,textarea,img,iframe,video,picture")) continue;
+      if (roots.indexOf(root) === -1) roots.push(root);
+    }
+    roots.filter(function (r) { return !roots.some(function (o) { return o !== r && o.contains(r); }); })
+      .forEach(function (r) { r.setAttribute("data-cms-edit", ""); });
+
+    var depth = path.split("/").length - 1;
+    var base = doc.createElement("base");
+    base.setAttribute("href", (sameSite() ? location.origin : CFG.site) + "/" + path.split("/").slice(0, depth).map(function (p) { return p + "/"; }).join(""));
+    base.setAttribute("data-cms-injected", "");
+    doc.head.insertBefore(base, doc.head.firstChild);
+    var st = doc.createElement("style");
+    st.setAttribute("data-cms-injected", "");
+    st.textContent = ".reveal{opacity:1!important;transform:none!important;transition:none!important}" +
+      "[data-cms-edit]{cursor:text;border-radius:3px;transition:outline-color .15s}" +
+      "[data-cms-edit]:hover{outline:2px dashed rgba(63,138,166,.6);outline-offset:3px}" +
+      "[data-cms-edit]:focus{outline:2px solid #3f8aa6;outline-offset:3px;background-color:rgba(191,224,236,.22)}" +
+      "img{cursor:pointer}img:hover{outline:3px solid #3f8aa6;outline-offset:-3px}" +
+      "[data-cms-new]{outline:3px solid #58d39b;outline-offset:-3px}";
+    doc.head.appendChild(st);
+  },
+
+  attach: function (idoc) {
+    var self = this;
+    if (!idoc || !idoc.body || !self.page) return;
+    self.idoc = idoc;
+    $$("[data-cms-edit]", idoc).forEach(function (el) { el.setAttribute("contenteditable", "true"); });
+    idoc.addEventListener("click", function (e) {
+      var img = e.target.closest && e.target.closest("img");
+      var a = e.target.closest && e.target.closest("a");
+      if (a) e.preventDefault();
+      if (img) { e.preventDefault(); self.openImage(img); }
+    }, true);
+    idoc.addEventListener("submit", function (e) { e.preventDefault(); }, true);
+    idoc.addEventListener("focusin", function (e) {
+      var el = e.target.closest && e.target.closest("[data-cms-edit]");
+      if (el) self.select(el);
+    });
+    idoc.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && e.target.closest && e.target.closest("[data-cms-edit]")) {
+        e.preventDefault();
+        if (!idoc.execCommand("insertLineBreak")) idoc.execCommand("insertHTML", false, "<br>");
+      }
+    });
+    idoc.addEventListener("paste", function (e) {
+      if (!(e.target.closest && e.target.closest("[data-cms-edit]"))) return;
+      e.preventDefault();
+      var txt = (e.clipboardData || window.clipboardData).getData("text/plain");
+      idoc.execCommand("insertText", false, txt);
+    });
+    idoc.addEventListener("input", function () { clearTimeout(self.dirtyT); self.dirtyT = setTimeout(function () { self.updateDirty(); }, 250); });
+    self.baseline = self.serialize();
+    $("#photosBtn").disabled = false;
+    self.updateDirty();
+  },
+
+  describe: function (el) {
+    var t = el.tagName;
+    if (/^H[1-6]$/.test(t)) return "Titre";
+    if (t === "LI") return "Élément de liste";
+    if (t === "TD" || t === "TH") return "Case du tableau";
+    if (t === "A") return "Lien / bouton";
+    if (t === "SUMMARY") return "Question";
+    if (t === "BLOCKQUOTE") return "Citation";
+    return "Texte";
+  },
+
+  item: function (el) {
+    var it = el.closest(ITEM_SEL);
+    if (it && it.closest("body") && !/^(HTML|BODY|MAIN|HEADER|FOOTER)$/.test(it.tagName)) return it;
+    return el;
+  },
+
+  select: function (el) {
+    this.current = el;
+    $("#ctxBar").hidden = false;
+    var it = this.item(el);
+    var what = this.describe(el);
+    if (it !== el) what += it.tagName === "TR" ? " · ligne du tableau" : it.tagName === "LI" ? "" : " · bloc";
+    $("#ctxWhat").textContent = what;
+    var shared = el.closest("header,footer,.nav-mobile");
+    $("#ctxNote").hidden = !shared;
+    $("#ctxNote").textContent = shared ? "Cet élément apparaît sur toutes les pages : pour le changer partout d'un coup, utilisez l'onglet Remplacer." : "";
+    if (shared && window.innerWidth <= 820 && !this.sharedTold) { this.sharedTold = true; toast("Ce texte apparaît sur toutes les pages : pour le changer partout, utilisez l'onglet Remplacer."); }
+  },
+
+  action: function (act) {
+    var self = this, idoc = self.idoc, el = self.current;
+    if (!idoc || !el || !el.isConnected) return;
+    if (act === "bold" || act === "italic") { idoc.execCommand(act); self.updateDirty(); return; }
+    if (act === "link") { self.openLink(); return; }
+    var it = self.item(el);
+    if (act === "dup") {
+      var c = it.cloneNode(true), ws = it.previousSibling;
+      it.after(c);
+      if (ws && ws.nodeType === 3 && !ws.nodeValue.trim()) c.before(idoc.createTextNode(ws.nodeValue));
+      var target = c.matches("[data-cms-edit]") ? c : c.querySelector("[data-cms-edit]");
+      if (target) { target.focus(); self.select(target); }
+    } else if (act === "up" && it.previousElementSibling) {
+      it.previousElementSibling.before(it);
+    } else if (act === "down" && it.nextElementSibling) {
+      it.nextElementSibling.after(it);
+    } else if (act === "del") {
+      confirmBox("Supprimer", "Supprimer cet élément de la page ?", "Supprimer", true).then(function (ok) {
+        if (!ok) return;
+        it.remove(); self.current = null; $("#ctxBar").hidden = true; self.updateDirty();
+      });
+      return;
+    }
+    self.updateDirty();
+  },
+
+  /* Liens */
+  openLink: function () {
+    var idoc = this.idoc, sel = idoc.getSelection();
+    var node = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement) : null;
+    var a = (node && node.closest("a")) || (this.current && this.current.closest("a")) || (this.current && this.current.querySelector("a"));
+    this.linkTarget = a || null;
+    this.linkRange = sel && sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+    if (!a && (!this.linkRange || this.linkRange.collapsed)) { toast("Sélectionnez d'abord le texte à transformer en lien."); return; }
+    $("#linkInput").value = a ? a.getAttribute("href") || "" : "";
+    $("#linkRemove").hidden = !a;
+    openModal("linkModal");
+  },
+  applyLink: function (remove) {
+    var idoc = this.idoc, a = this.linkTarget, url = $("#linkInput").value.trim();
+    var rel = function (u) {
+      if (!u.startsWith("/") || u.startsWith("//")) return u;
+      var depth = Editor.page.split("/").length - 1;
+      return "../".repeat(depth) + u.slice(1);
+    };
+    if (remove && a) {
+      while (a.firstChild) a.parentNode.insertBefore(a.firstChild, a);
+      a.remove();
+    } else if (url) {
+      if (a) a.setAttribute("href", rel(url));
+      else if (this.linkRange) {
+        var sel = idoc.getSelection(); sel.removeAllRanges(); sel.addRange(this.linkRange);
+        idoc.execCommand("createLink", false, rel(url));
+      }
+    }
+    closeModal("linkModal"); this.updateDirty();
+  },
+
+  /* Photos */
+  openGallery: function () {
+    var self = this, imgs = $$("img", self.idoc);
+    $("#galleryGrid").innerHTML = imgs.length ? "" : '<p class="muted">Aucune photo sur cette page.</p>';
+    imgs.forEach(function (img) {
+      var b = document.createElement("button");
+      b.type = "button"; b.title = img.getAttribute("alt") || "Photo";
+      var t = document.createElement("img"); t.src = img.currentSrc || img.src; t.alt = "";
+      b.appendChild(t);
+      b.addEventListener("click", function () { closeModal("galleryModal"); self.openImage(img); });
+      $("#galleryGrid").appendChild(b);
+    });
+    openModal("galleryModal");
+  },
+  openImage: function (img) {
+    this.imgTarget = img; this.imgNew = null;
+    $("#imgCurrent").src = img.currentSrc || img.src;
+    $("#imgAlt").value = img.getAttribute("alt") || "";
+    openModal("imgModal");
+  },
+  pickImage: function (e) {
+    var self = this, file = e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    busy(true, "Préparation de la photo…");
+    compressImage(file, 1800, 0.82).then(function (img) { busy(false); self.imgNew = img; $("#imgCurrent").src = img.dataUrl; })
+      .catch(function (err) { busy(false); toast(err.message || "Photo illisible.", true); });
+  },
+  applyImage: function () {
+    var img = this.imgTarget; if (!img) return;
+    img.setAttribute("alt", $("#imgAlt").value.trim());
+    if (this.imgNew) {
+      var slug = this.page.replace(/\.html$/, "").replace(/[^a-z0-9]+/gi, "-");
+      var path = "assets/photos/" + slug + "-" + stamp() + "-" + Math.random().toString(36).slice(2, 5) + ".jpg";
+      this.pending[path] = this.imgNew.base64;
+      img.setAttribute("src", this.imgNew.dataUrl);
+      img.setAttribute("data-cms-new", path);
+      img.removeAttribute("srcset"); img.removeAttribute("sizes");
+      if (img.hasAttribute("width") || img.hasAttribute("height")) { img.setAttribute("width", this.imgNew.width); img.setAttribute("height", this.imgNew.height); }
+    }
+    closeModal("imgModal"); this.updateDirty();
+  },
+
+  /* Reconstitue le fichier HTML propre à partir de la page modifiée */
+  serialize: function () {
+    if (!this.idoc || !this.idoc.documentElement || !this.page) return "";
+    var depth = this.page.split("/").length - 1, prefix = "../".repeat(depth);
+    var root = this.idoc.documentElement.cloneNode(true);
+    $$("[data-cms-injected]", root).forEach(function (e) { e.remove(); });
+    $$("[data-cms-new]", root).forEach(function (img) { img.setAttribute("src", prefix + img.getAttribute("data-cms-new")); img.removeAttribute("data-cms-new"); });
+    $$("script[data-cms-type]", root).forEach(function (s) {
+      var t = s.getAttribute("data-cms-type");
+      if (t === "__none__") s.removeAttribute("type"); else s.setAttribute("type", t);
+      s.removeAttribute("data-cms-type");
+    });
+    $$("[data-cms-closed]", root).forEach(function (d) { d.removeAttribute("open"); d.removeAttribute("data-cms-closed"); });
+    $$("[data-cms-edit]", root).forEach(function (e) {
+      e.removeAttribute("data-cms-edit"); e.removeAttribute("contenteditable");
+      // Nettoyage des balises de mise en forme ajoutées par le navigateur
+      $$("font, span[style]:not([data-cms-keep])", e).forEach(function (junk) {
+        while (junk.firstChild) junk.parentNode.insertBefore(junk.firstChild, junk);
+        junk.remove();
+      });
+      $$("[style]:not([data-cms-keep])", e).forEach(function (x) { x.removeAttribute("style"); });
+    });
+    // Tout style absent du fichier d'origine a été ajouté par le navigateur : on le retire
+    $$("[style]:not([data-cms-keep])", root).forEach(function (x) { x.removeAttribute("style"); });
+    $$("[data-cms-keep]", root).forEach(function (s) {
+      if (s.hasAttribute("style")) s.setAttribute("style", s.getAttribute("data-cms-keep"));
+      s.removeAttribute("data-cms-keep");
+    });
+    $$("[contenteditable]", root).forEach(function (e) { e.removeAttribute("contenteditable"); });
+    return this.tidy(this.doctype + "\n" + root.outerHTML + "\n");
+  },
+
+  /* Remet l'écriture d'origine (attributs simples, & dans les liens, balises SVG)
+     pour que seules les vraies modifications apparaissent dans l'historique */
+  tidy: function (html) {
+    var bare = this.bareAttrs || [];
+    if (bare.length) {
+      var re = new RegExp("(<[a-zA-Z][^<>]*?\\s)(" + bare.map(function (n) { return n.replace(/[-]/g, "\\-"); }).join("|") + ')=""(?=[\\s/>])', "g");
+      var prev;
+      do { prev = html; html = html.replace(re, "$1$2"); } while (html !== prev);
+    }
+    html = html.replace(/(<[a-zA-Z][^<>]*?)>/g, function (tag) { return tag.replace(/&amp;(?=[a-zA-Z_][\w-]*=)/g, "&"); });
+    html = html.replace(/(<(line|path|circle|rect|polyline|polygon|ellipse|use|stop)\b[^<>]*?)><\/\2>/g, "$1/>");
+    if (this.rawHasNbspEntity === false) html = html.replace(/&nbsp;/g, "\u00a0");
+    html = html.replace(/^([\s\S]*?<html[^>]*>)<head>/, "$1\n<head>");
+    html = html.replace(/\s*<\/body><\/html>\s*$/, "\n</body>\n</html>\n");
+    if (this.crlf) html = html.replace(/\r?\n/g, "\r\n"); // fins de ligne Windows comme le fichier d'origine
+    return html;
+  },
+
+  isDirty: function () { return !!(this.idoc && this.baseline && this.serialize() !== this.baseline); },
+  updateDirty: function () {
+    var d = this.isDirty();
+    $("#dirtyFlag").hidden = !d;
+    $("#publishPage").disabled = !d;
+    $("#discardBtn").disabled = !d;
+  },
+
+  publish: function () {
+    var self = this;
+    if (!self.isDirty()) return;
+    var html = self.serialize();
+    var files = [{ path: self.page, text: html }];
+    var used = html;
+    Object.keys(self.pending).forEach(function (p) { if (used.indexOf(p) !== -1) files.push({ path: p, base64: self.pending[p] }); });
+    publish(files, "Admin : modification de la page « " + pageLabel(self.page) + " »").then(function () {
+      // Après publication, la page modifiée devient la nouvelle référence
+      $$("[data-cms-new]", self.idoc).forEach(function (img) { img.removeAttribute("data-cms-new"); });
+      self.pending = {};
+      self.load(self.page);
+    }).catch(function () {});
+  }
+};
+
+window.addEventListener("beforeunload", function (e) {
+  if ((currentTab === "pages" && Editor.isDirty()) || (!$("#annModal").hidden && Ann.dirty)) { e.preventDefault(); e.returnValue = ""; }
+});
+
+/* ============================ RECHERCHER / REMPLACER ============================ */
+var Search = {
+  run: function (e) {
+    e.preventDefault();
+    var find = $("#findInput").value, repl = $("#replaceInput").value;
+    if (!find.trim()) return;
+    var out = $("#searchResults");
+    out.innerHTML = '<div class="card empty"><span class="spin" style="display:inline-block"></span><p>Recherche sur toutes les pages…</p></div>';
+    var files = {};
+    Promise.all(PAGES.map(function (p) {
+      return GH.getText(p[0]).then(function (t) { files[p[0]] = t; }).catch(function () {});
+    })).then(function () {
+      var hits = [];
+      PAGES.forEach(function (p) {
+        var t = files[p[0]]; if (t == null) return;
+        var count = t.split(find).length - 1;
+        if (!count) return;
+        var i = t.indexOf(find), from = Math.max(0, i - 60), to = Math.min(t.length, i + find.length + 60);
+        var snip = t.slice(from, to).replace(/<[^>]*>?/g, " ").replace(/\s+/g, " ");
+        hits.push({ page: p[0], count: count, snip: snip });
+      });
+      var total = hits.reduce(function (s, h) { return s + h.count; }, 0);
+      if (!hits.length) { out.innerHTML = '<div class="card empty"><h3>Aucun résultat</h3><p>« ' + esc(find) + " » n'apparaît sur aucune page.</p></div>"; return; }
+      var re = new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      out.innerHTML = '<div class="results"><div class="card" style="display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between"><strong>' + total + " occurrence" + (total > 1 ? "s" : "") + " sur " + hits.length + " page" + (hits.length > 1 ? "s" : "") + "</strong>" +
+        '<button class="btn btn-primary" id="doReplace"' + (repl === find ? " disabled" : "") + '>Remplacer partout par « ' + esc(repl || "(vide)") + " »</button></div>" +
+        hits.map(function (h) {
+          return '<div class="card result"><h3>' + esc(pageLabel(h.page)) + ' <span class="muted small">· ' + h.count + "</span></h3><p class=\"snip\">…" + esc(h.snip).replace(new RegExp(esc(find).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "<mark>$&</mark>") + "…</p></div>";
+        }).join("") + "</div>";
+      $("#doReplace").addEventListener("click", function () {
+        confirmBox("Remplacer partout", "Remplacer les " + total + " occurrences de « " + find + " » par « " + repl + " » sur " + hits.length + " page(s) ? Vous pourrez revenir en arrière depuis l'Historique.", "Remplacer et publier").then(function (ok) {
+          if (!ok) return;
+          var changed = hits.map(function (h) { return { path: h.page, text: files[h.page].replace(re, function () { return repl; }) }; });
+          publish(changed, "Admin : remplacement de « " + find.slice(0, 40) + " » par « " + repl.slice(0, 40) + " »").then(function () {
+            out.innerHTML = '<div class="card empty"><h3>Remplacement effectué ✓</h3><p>' + total + " occurrence(s) modifiée(s).</p></div>";
+            if (Editor.page && hits.some(function (h) { return h.page === Editor.page; })) Editor.reset();
+          }).catch(function () {});
+        });
+      });
+    });
+  }
+};
+$("#searchForm").addEventListener("submit", function (e) { Search.run(e); });
+
+/* ============================ HISTORIQUE ============================ */
+var Hist = {
+  load: function () {
+    var out = $("#histList");
+    out.innerHTML = '<div class="card empty"><span class="spin" style="display:inline-block"></span></div>';
+    GH.req(GH.repo("/commits?sha=" + encodeURIComponent(CFG.branch) + "&per_page=20")).then(function (list) {
+      out.innerHTML = list.map(function (c, i) {
+        var msg = c.commit.message.split("\n")[0].replace(/^Admin : /, "");
+        return '<div class="card"><div><strong>' + esc(msg) + '</strong><span class="small muted">' + esc(frDateTime(c.commit.author.date)) + "</span></div>" +
+          (i === 0 ? '<span class="current-tag">Version actuelle</span>' : '<button class="btn btn-outline btn-sm" data-restore="' + i + '">' + (i === 1 ? "Annuler la dernière publication" : "Revenir à cette version") + "</button>") + "</div>";
+      }).join("");
+      $$("[data-restore]", out).forEach(function (b) {
+        b.addEventListener("click", function () { Hist.restore(list[Number(b.dataset.restore)]); });
+      });
+    }).catch(function (e) { out.innerHTML = '<div class="card empty"><h3>Impossible de charger l\'historique</h3><p>' + esc(friendlyError(e)) + "</p></div>"; });
+  },
+  restore: function (c) {
+    var when = frDateTime(c.commit.author.date);
+    confirmBox("Revenir à une version précédente", "Le site entier reviendra à son état du " + when + ". Les modifications faites après seront retirées (elles restent dans l'historique).", "Revenir à cette version", true).then(function (ok) {
+      if (!ok) return;
+      busy(true, "Préparation…");
+      GH.head().then(function (head) { return GH.tree(head.tree); }).then(function (t) {
+        // On garde toujours l'outil d'administration et le script des annonces à jour
+        var keep = t.tree.filter(function (e) { return e.type === "blob" && (/^admin\//.test(e.path) && e.path !== PUB_PATH || e.path === "js/annonces.js"); })
+          .map(function (e) { return { path: e.path, mode: e.mode, type: "blob", sha: e.sha }; });
+        busy(false);
+        return publish([], "Admin : retour à la version du " + when, { baseTree: c.commit.tree.sha, extra: keep });
+      }).then(function () { Ann.loaded = false; Editor.reset(); Hist.load(); }).catch(function (e) { busy(false); toast(friendlyError(e), true); });
+    });
+  }
+};
+$("#reloadHist").addEventListener("click", function () { Hist.load(); });
+
+window.__mpcb = { Editor: Editor, Ann: Ann };
+
+/* ============================ Démarrage ============================ */
+var saved = null;
+try { saved = localStorage.getItem(TOKEN_KEY); } catch (e) {}
+if (saved) { GH.token = saved; startApp(); } else showLogin();
+})();
+</script>
+</body>
+</html>

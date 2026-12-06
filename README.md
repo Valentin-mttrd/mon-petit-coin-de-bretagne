@@ -30,12 +30,28 @@ mentions-legales.html         Mentions légales
 contact.html                  Contact & réservation (formulaire mailto + carte)
 css/style.css                 Feuille de style unique (charte graphique)
 js/main.js                    Menu mobile, apparitions au scroll
+js/annonces.js                Pop-ups et bandeaux (gérés depuis /admin)
+content/annonces.json         Annonces enregistrées par l'espace d'administration
+admin/index.html              Espace d'administration du site
 js/activities-data.js         Données du guide local (à éditer pour ajouter/modifier une activité)
 js/decouvrir.js               Logique du guide : filtres, recherche, planificateur, carte, expériences
 sitemap.xml, robots.txt       SEO
 research/                     Notes d'audit du site actuel, synthèse des avis, sources du guide local
 assets/source/                Copie locale des ~65 photos originales (archive)
 ```
+
+## Gestion du site (`/admin/`)
+
+Un espace d'administration permet de modifier le site sans toucher au code, depuis un ordinateur ou un téléphone : **https://www.monpetitcoindebretagne.com/admin/**
+
+- **Annonces** : pop-ups d'événement (titre, texte, photo, bouton, dates d'affichage, fréquence) et bandeaux d'information en haut de page. Enregistrées dans `content/annonces.json`, affichées par `js/annonces.js` (inclus sur toutes les pages).
+- **Pages** : modification directe des textes (toucher un texte pour l'écrire), des liens et des photos de chaque page ; duplication / suppression / déplacement d'une ligne de tableau, d'un élément de liste ou d'un bloc.
+- **Remplacer** : rechercher un texte sur tout le site et le remplacer partout en une fois.
+- **Historique** : chaque publication est conservée ; possibilité de revenir à n'importe quelle version précédente.
+
+**Connexion** : une clé d'accès GitHub « fine-grained » limitée à ce dépôt, avec la permission *Contents : Read and write* (procédure détaillée sur l'écran de connexion). La clé n'est stockée que dans le navigateur de l'appareil utilisé.
+
+**Fonctionnement** : chaque publication crée un enregistrement (commit) sur la branche `main` via l'API GitHub ; Netlify le détecte et met le site à jour automatiquement. Les photos envoyées sont redimensionnées dans le navigateur et rangées dans `assets/photos/` et `assets/annonces/`. Le fichier `admin/derniere-publication.json` sert à vérifier que la mise en ligne est terminée.
 
 ## Guide local « Découvrir la Bretagne autour de vous »
 
