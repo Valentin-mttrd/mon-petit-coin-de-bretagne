@@ -1,4 +1,13 @@
 {
   "version": 1,
-  "themes": []
+  "themes": [
+    {
+      "id": "amxc02ez8a04d",
+      "theme": "noel",
+      "debut": "2026-12-01",
+      "fin": "2026-12-26",
+      "effet": true,
+      "actif": true
+    }
+  ]
 }
