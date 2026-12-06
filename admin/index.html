@@ -98,6 +98,27 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
 .empty{text-align:center;padding:2.5rem 1.25rem;color:var(--slate)}
 .empty h3{margin-bottom:.4rem}
 
+/* Thèmes */
+.sub{font-size:1.15rem;margin:2rem 0 .8rem}
+.theme-now{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.25rem}
+.theme-now .grow{flex:1;min-width:220px}
+.theme-now strong{display:block;font-size:1.05rem}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}
+.theme-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius-lg);background:#fff;overflow:hidden}
+.theme-card .body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.theme-card h4{margin:0;font-size:1.05rem;color:var(--navy)}
+.theme-card p{margin:0;font-size:.86rem;color:var(--slate)}
+.theme-card .acts{display:flex;gap:.4rem;margin-top:auto;padding-top:.6rem}
+.theme-card .acts .btn{flex:1}
+.swatch{position:relative;height:92px;display:grid;place-items:center;color:#fff;overflow:hidden}
+.swatch svg{width:38px;height:38px;position:relative;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.swatch i{position:absolute;bottom:8px;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.swatch.mini{width:64px;height:64px;border-radius:12px;flex:none}
+.swatch.mini svg{width:26px;height:26px}
+.swatch.mini i{display:none}
+.theme-pick{display:flex;gap:1rem;align-items:center;margin-bottom:1.1rem}
+.theme-pick p{margin:.2rem 0 0;font-size:.88rem;color:var(--slate)}
+
 /* Annonces */
 .ann-list{display:grid;gap:.8rem}
 .ann{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center}
@@ -257,6 +278,8 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="annonces" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Annonces</button>
+    <button role="tab" data-tab="themes" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Thèmes</button>
     <button role="tab" data-tab="pages" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Pages</button>
     <button role="tab" data-tab="remplacer" aria-selected="false">
@@ -277,6 +300,20 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
       <button class="btn btn-primary" id="newAnnonce">+ Nouvelle annonce</button>
     </div>
     <div class="ann-list" id="annList"></div>
+  </section>
+
+  <!-- ===== Thèmes ===== -->
+  <section class="view" data-view="themes" hidden>
+    <div class="view-head">
+      <div>
+        <h2>Thèmes</h2>
+        <p class="muted">Changez l'ambiance du site pour les fêtes et les saisons : couleurs, photos teintées et petit effet animé. Programmez-les à l'avance, le site passe d'un thème à l'autre tout seul.</p>
+      </div>
+    </div>
+    <div id="themeNow"></div>
+    <div id="themePlan"></div>
+    <h3 class="sub">Choisir un thème</h3>
+    <div class="theme-grid" id="themeGrid"></div>
   </section>
 
   <!-- ===== Pages ===== -->
@@ -445,6 +482,30 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
   </div>
 </div>
 
+<div class="modal" id="themeModal" hidden role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+  <div class="modal-box narrow">
+    <div class="modal-head"><h2 id="themeModalTitle">Programmer un thème</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
+    <div class="modal-body">
+      <div class="theme-pick" id="themePick"></div>
+      <div class="field">
+        <span class="label">Quand ?</span>
+        <div class="seg">
+          <label><input type="radio" name="tquand" value="periode"> Pendant une période</label>
+          <label><input type="radio" name="tquand" value="toujours"> Dès maintenant, jusqu'à ce que je l'arrête</label>
+        </div>
+      </div>
+      <div class="row" id="themeDates">
+        <div class="field"><label for="tDebut">Du</label><input type="date" id="tDebut"></div>
+        <div class="field"><label for="tFin">Au (inclus)</label><input type="date" id="tFin"></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="tEffet"><span class="track"></span> <span id="tEffetLabel">Effet animé</span></label>
+      <p class="small muted" style="margin:.8rem 0 0">Si deux thèmes tombent les mêmes jours, le plus court s'affiche (par exemple Halloween pendant l'Automne).</p>
+      <p class="error" id="themeError" hidden></p>
+    </div>
+    <div class="modal-foot"><a class="btn btn-ghost" id="themePreview" target="_blank" rel="noopener">Aperçu sur le site ↗</a><span style="flex:1"></span><button class="btn btn-ghost" data-close>Annuler</button><button class="btn btn-primary" id="themeSave">Enregistrer et publier</button></div>
+  </div>
+</div>
+
 <div class="modal" id="imgModal" hidden role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
   <div class="modal-box narrow">
     <div class="modal-head"><h2 id="imgModalTitle">Photo</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
@@ -521,6 +582,8 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyText">Un instant…</span></div></div>
 
+<script>window.MPCB_THEMES_CATALOGUE = true;</script>
+<script src="/js/theme.js"></script>
 <script>
 (function () {
 "use strict";
@@ -552,6 +615,7 @@ var PAGES = [
   ["mentions-legales.html", "Mentions légales"]
 ];
 var ANN_PATH = "content/annonces.json";
+var THEME_PATH = "content/theme.json";
 var PUB_PATH = "admin/derniere-publication.json";
 
 /* ============================ Outils ============================ */
@@ -776,6 +840,7 @@ function showTab(name) {
   $$(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
   $$("[data-view]").forEach(function (v) { v.hidden = v.dataset.view !== name; });
   if (name === "annonces") Ann.load();
+  if (name === "themes") Themes.load();
   if (name === "pages") Editor.init();
   if (name === "historique") Hist.load();
   window.scrollTo(0, 0);
@@ -995,6 +1060,197 @@ $("#fImage").addEventListener("change", function (e) {
   }).catch(function (err) { busy(false); toast(err.message || "Photo illisible.", true); });
 });
 $("#fImgRemove").addEventListener("click", function () { Ann.pendingImage = null; Ann.editing.image = ""; Ann.dirty = true; Ann.showImage(""); Ann.sync(); });
+
+/* ============================ THÈMES ============================ */
+var THEME_ICONS = {
+  "noel": '<path d="M12 2l3 5h-2l3 5h-2l4 6H6l4-6H8l3-5H9z"/><path d="M12 18v4"/>',
+  "nouvel-an": '<path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  "hiver": '<path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/><path d="M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5"/>',
+  "saint-valentin": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  "printemps": '<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C10 6 10 3.5 12 3c2 .5 2 3 0 6.5zM14.4 11.2c3.5-2 6-2 6.5 0-.5 2-3 2-6.5 0zM12 14.5c2 3.5 2 6 0 6.5-2-.5-2-3 0-6.5zM9.6 11.2c-3.5-2-6-2-6.5 0 .5 2 3 2 6.5 0z"/>',
+  "ete": '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>',
+  "automne": '<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19 14 10"/>',
+  "halloween": '<path d="M12 6c-1.5 0-2.5.5-3.2 1.2C5.5 7 3 9.6 3 13c0 3.9 3.1 6 9 6s9-2.1 9-6c0-3.4-2.5-6-5.8-5.8C14.5 6.5 13.5 6 12 6z"/><path d="M12 6V3.5c1 0 2 .5 2.5 1.5M9 12l1.2 1.5L11.5 12M12.5 12l1.2 1.5L15 12M9.5 16c1.6.8 3.4.8 5 0"/>'
+};
+var EFFECTS = { "neige": "Neige qui tombe", "confettis": "Confettis et paillettes", "coeurs": "Petits cœurs qui s'envolent", "petales": "Pétales portés par le vent", "soleil": "Reflets de soleil", "feuilles": "Feuilles qui tombent", "chauves-souris": "Chauves-souris" };
+
+var Themes = window.Themes = {
+  data: { version: 1, themes: [] },
+  loaded: false,
+  catalog: function () { return window.MPCB_THEMES || []; },
+  get: function (id) { return this.catalog().filter(function (t) { return t.id === id; })[0] || null; },
+
+  swatch: function (t, mini) {
+    if (!t) return "";
+    var c = t.couleurs;
+    return '<div class="swatch' + (mini ? " mini" : "") + '" style="background:linear-gradient(135deg,' + c[2] + "," + c[0] + ' 60%,' + c[1] + ')">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (THEME_ICONS[t.id] || "") + "</svg>" +
+      '<i style="left:12px;background:' + c[0] + '"></i><i style="left:30px;background:' + c[1] + '"></i><i style="left:48px;background:' + c[2] + '"></i></div>';
+  },
+
+  /* Prochaine période conseillée (ex. Noël : du 1er au 26 décembre) */
+  nextRange: function (t) {
+    var now = today(), y = Number(now.slice(0, 4));
+    function range(year) {
+      var a = year + "-" + t.periode[0], b = (t.periode[1] < t.periode[0] ? year + 1 : year) + "-" + t.periode[1];
+      return [a, b];
+    }
+    var prev = range(y - 1), cur = range(y);
+    if (now <= prev[1]) return prev;
+    if (now <= cur[1]) return cur;
+    return range(y + 1);
+  },
+
+  previewUrl: function (id) { return (sameSite() ? "/" : CFG.site + "/") + "?theme=" + id; },
+
+  /* Même règle que le site : actif, dans ses dates, le plus court l'emporte */
+  current: function (list) {
+    var t = today(), best = null, bestLen = Infinity, self = this;
+    (list || this.data.themes).forEach(function (p, i) {
+      if (!p.actif || !self.get(p.theme) || (p.debut && t < p.debut) || (p.fin && t > p.fin)) return;
+      var len = p.debut && p.fin ? Date.parse(p.fin) - Date.parse(p.debut) : Infinity;
+      if (best === null || len < bestLen) { best = i; bestLen = len; }
+    });
+    return best;
+  },
+
+  status: function (p, i, cur) {
+    var t = today();
+    if (!p.actif) return ["Désactivé", ""];
+    if (p.fin && t > p.fin) return ["Terminé", ""];
+    if (p.debut && t < p.debut) return ["Programmé", "soon"];
+    return i === cur ? ["Affiché en ce moment", "on"] : ["En attente (un autre thème est prioritaire)", "soon"];
+  },
+
+  period: function (p) {
+    return p.debut && p.fin ? "Du " + frDate(p.debut) + " au " + frDate(p.fin) : p.debut ? "À partir du " + frDate(p.debut) : p.fin ? "Jusqu'au " + frDate(p.fin) : "En continu, jusqu'à ce que vous l'arrêtiez";
+  },
+
+  load: function () {
+    var self = this;
+    if (!self.loaded) $("#themeNow").innerHTML = '<div class="card empty"><span class="spin" style="display:inline-block"></span></div>';
+    self.renderGrid();
+    return GH.getText(THEME_PATH).then(function (txt) {
+      try { self.data = JSON.parse(txt); } catch (e) { self.data = { version: 1, themes: [] }; }
+    }).catch(function (e) {
+      if (e.status === 404) { self.data = { version: 1, themes: [] }; return; }
+      throw e;
+    }).then(function () {
+      if (!Array.isArray(self.data.themes)) self.data.themes = [];
+      self.loaded = true; self.render();
+    }).catch(function (e) {
+      $("#themeNow").innerHTML = '<div class="card empty"><h3>Impossible de charger les thèmes</h3><p>' + esc(friendlyError(e)) + "</p></div>";
+      if (e.status === 401) showLogin("Votre clé d'accès a expiré ou a été supprimée. Reconnectez-vous.");
+    });
+  },
+
+  renderGrid: function () {
+    var self = this;
+    if (!self.catalog().length) { $("#themeGrid").innerHTML = '<p class="muted">Liste des thèmes indisponible.</p>'; return; }
+    $("#themeGrid").innerHTML = self.catalog().map(function (t) {
+      var r = self.nextRange(t);
+      return '<div class="theme-card" data-t="' + t.id + '">' + self.swatch(t) +
+        '<div class="body"><h4>' + esc(t.nom) + "</h4><p>" + esc(t.desc) + '</p><p class="small"><strong>Conseillé :</strong> du ' + frDate(r[0]).replace(/ \d{4}$/, "") + " au " + frDate(r[1]).replace(/ \d{4}$/, "") + "</p>" +
+        '<div class="acts"><a class="btn btn-outline btn-sm" href="' + esc(self.previewUrl(t.id)) + '" target="_blank" rel="noopener">Aperçu ↗</a><button class="btn btn-primary btn-sm" data-plan>Programmer</button></div></div></div>';
+    }).join("");
+    $$("#themeGrid .theme-card").forEach(function (card) {
+      card.querySelector("[data-plan]").addEventListener("click", function () { self.open(card.dataset.t, null); });
+    });
+  },
+
+  render: function () {
+    var self = this, list = self.data.themes, cur = self.current();
+    // Thème du jour
+    var now;
+    if (cur !== null) {
+      var p = list[cur], t = self.get(p.theme);
+      now = '<div class="card theme-now">' + self.swatch(t, true) + '<div class="grow"><span class="small muted">Sur le site aujourd\'hui</span><strong>Thème « ' + esc(t.nom) + " »</strong><span class=\"small muted\">" + esc(self.period(p)) + "</span></div>" +
+        '<a class="btn btn-outline btn-sm" href="' + esc(sameSite() ? "/" : CFG.site + "/") + '" target="_blank" rel="noopener">Voir le site ↗</a><button class="btn btn-danger btn-sm" data-stop>Arrêter ce thème</button></div>';
+    } else {
+      var next = list.map(function (p, i) { return [p, i]; }).filter(function (x) { return x[0].actif && x[0].debut && x[0].debut > today() && self.get(x[0].theme); })
+        .sort(function (a, b) { return a[0].debut < b[0].debut ? -1 : 1; })[0];
+      now = '<div class="card theme-now"><div class="grow"><span class="small muted">Sur le site aujourd\'hui</span><strong>Apparence habituelle</strong><span class="small muted">' +
+        (next ? "Prochain thème : « " + esc(self.get(next[0].theme).nom) + " », à partir du " + frDate(next[0].debut) : "Aucun thème programmé.") + "</span></div></div>";
+    }
+    $("#themeNow").innerHTML = now;
+    var stop = $("#themeNow [data-stop]");
+    if (stop) stop.addEventListener("click", function () {
+      var p = list[cur];
+      confirmBox("Arrêter le thème", "Le site reprendra son apparence habituelle. Le thème « " + self.get(p.theme).nom + " » reste dans la liste, désactivé : vous pourrez le réactiver.", "Arrêter le thème", true).then(function (ok) {
+        if (ok) self.saveList(function (l) { l[cur].actif = false; }, "Arrêt du thème « " + self.get(p.theme).nom + " »");
+      });
+    });
+    // Programmation
+    if (!list.length) { $("#themePlan").innerHTML = ""; return; }
+    $("#themePlan").innerHTML = '<h3 class="sub">Programmation</h3><div class="ann-list">' + list.map(function (p, i) {
+      var t = self.get(p.theme), st = self.status(p, i, cur);
+      if (!t) return "";
+      return '<div class="card ann" data-i="' + i + '">' + self.swatch(t, true) +
+        "<div><h3>" + esc(t.nom) + '</h3><div class="meta"><span class="badge ' + st[1] + '">' + st[0] + "</span><span>" + esc(self.period(p)) + "</span><span>" + (p.effet === false ? "Sans effet animé" : esc(EFFECTS[t.effet] || "Effet animé")) + "</span></div></div>" +
+        '<div class="ann-actions"><label class="switch" title="Activer / désactiver"><input type="checkbox" data-toggle ' + (p.actif ? "checked" : "") + '><span class="track"></span></label>' +
+        '<button class="btn btn-outline btn-sm" data-edit>Modifier</button><button class="btn btn-ghost btn-sm" data-del>Supprimer</button></div></div>';
+    }).join("") + "</div>";
+    $$("#themePlan .ann").forEach(function (row) {
+      var i = Number(row.dataset.i), p = list[i], nom = self.get(p.theme).nom;
+      row.querySelector("[data-edit]").addEventListener("click", function () { self.open(p.theme, i); });
+      row.querySelector("[data-toggle]").addEventListener("change", function (e) {
+        var on = e.target.checked;
+        self.saveList(function (l) { l[i].actif = on; }, (on ? "Activation" : "Désactivation") + " du thème « " + nom + " »").catch(function () { e.target.checked = !on; });
+      });
+      row.querySelector("[data-del]").addEventListener("click", function () {
+        confirmBox("Supprimer le thème", "Retirer « " + nom + " » (" + self.period(p).toLowerCase() + ") de la programmation ?", "Supprimer", true).then(function (ok) {
+          if (ok) self.saveList(function (l) { l.splice(i, 1); }, "Suppression du thème « " + nom + " »");
+        });
+      });
+    });
+  },
+
+  saveList: function (mutate, message) {
+    var self = this, copy = JSON.parse(JSON.stringify(self.data));
+    mutate(copy.themes);
+    return publish([{ path: THEME_PATH, text: JSON.stringify(copy, null, 2) + "\n" }], "Admin : " + message).then(function () { self.data = copy; self.render(); });
+  },
+
+  open: function (id, index) {
+    var self = this, t = self.get(id), p = index != null ? self.data.themes[index] : null;
+    self.editing = { id: id, index: index };
+    $("#themeModalTitle").textContent = p ? "Modifier le thème" : "Programmer un thème";
+    $("#themePick").innerHTML = self.swatch(t, true) + "<div><strong>" + esc(t.nom) + "</strong><p>" + esc(t.desc) + "</p></div>";
+    var r = self.nextRange(t);
+    var always = p ? !p.debut && !p.fin : false;
+    $$('input[name="tquand"]').forEach(function (x) { x.checked = x.value === (always ? "toujours" : "periode"); });
+    $("#tDebut").value = p ? p.debut || "" : r[0];
+    $("#tFin").value = p ? p.fin || "" : r[1];
+    $("#tEffet").checked = p ? p.effet !== false : true;
+    $("#tEffetLabel").textContent = "Effet animé : " + (EFFECTS[t.effet] || "").toLowerCase();
+    $("#themePreview").href = self.previewUrl(id);
+    $("#themeError").hidden = true;
+    self.syncDates();
+    openModal("themeModal");
+  },
+
+  syncDates: function () {
+    var always = ($('input[name="tquand"]:checked') || {}).value === "toujours";
+    $("#themeDates").hidden = always;
+  },
+
+  save: function () {
+    var self = this, ed = self.editing, t = self.get(ed.id);
+    var always = ($('input[name="tquand"]:checked') || {}).value === "toujours";
+    var debut = always ? "" : $("#tDebut").value, fin = always ? "" : $("#tFin").value;
+    var err = "";
+    if (!always && (!debut || !fin)) err = "Indiquez une date de début et une date de fin, ou choisissez « Dès maintenant ».";
+    else if (!always && fin < debut) err = "La date de fin doit être après la date de début.";
+    else if (!always && fin < today()) err = "Cette période est déjà passée.";
+    if (err) { $("#themeError").textContent = err; $("#themeError").hidden = false; return; }
+    var item = { id: ed.index != null ? self.data.themes[ed.index].id : uid(), theme: ed.id, debut: debut, fin: fin, effet: $("#tEffet").checked, actif: true };
+    self.saveList(function (l) { if (ed.index != null) l[ed.index] = item; else l.push(item); },
+      (ed.index != null ? "Modification" : "Programmation") + " du thème « " + t.nom + " »" + (always ? "" : " (" + debut + " → " + fin + ")")
+    ).then(function () { closeModal("themeModal"); });
+  }
+};
+$$('input[name="tquand"]').forEach(function (x) { x.addEventListener("change", function () { Themes.syncDates(); }); });
+$("#themeSave").addEventListener("click", function () { Themes.save(); });
 
 /* ============================ ÉDITEUR DE PAGES ============================ */
 var TEXT_BLOCKS = "p,h1,h2,h3,h4,h5,h6,li,td,th,dt,dd,figcaption,caption,blockquote,summary,label,address,legend";
@@ -1695,17 +1951,17 @@ var Hist = {
       busy(true, "Préparation…");
       GH.head().then(function (head) { return GH.tree(head.tree); }).then(function (t) {
         // On garde toujours l'outil d'administration et le script des annonces à jour
-        var keep = t.tree.filter(function (e) { return e.type === "blob" && (/^admin\//.test(e.path) && e.path !== PUB_PATH || e.path === "js/annonces.js" || e.path === "js/carousel.js"); })
+        var keep = t.tree.filter(function (e) { return e.type === "blob" && (/^admin\//.test(e.path) && e.path !== PUB_PATH || e.path === "js/annonces.js" || e.path === "js/carousel.js" || e.path === "js/theme.js" || e.path === "css/themes.css"); })
           .map(function (e) { return { path: e.path, mode: e.mode, type: "blob", sha: e.sha }; });
         busy(false);
         return publish([], "Admin : retour à la version du " + when, { baseTree: c.commit.tree.sha, extra: keep });
-      }).then(function () { Ann.loaded = false; Editor.reset(); Hist.load(); }).catch(function (e) { busy(false); toast(friendlyError(e), true); });
+      }).then(function () { Ann.loaded = false; Themes.loaded = false; Editor.reset(); Hist.load(); }).catch(function (e) { busy(false); toast(friendlyError(e), true); });
     });
   }
 };
 $("#reloadHist").addEventListener("click", function () { Hist.load(); });
 
-window.__mpcb = { Editor: Editor, Ann: Ann };
+window.__mpcb = { Editor: Editor, Ann: Ann, Themes: Themes };
 
 /* ============================ Démarrage ============================ */
 var saved = null;
