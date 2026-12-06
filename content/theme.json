@@ -16,6 +16,14 @@
       "fin": "2027-01-06",
       "effet": true,
       "actif": true
+    },
+    {
+      "id": "amxc03t1tswb4",
+      "theme": "hiver",
+      "debut": "2027-01-07",
+      "fin": "2027-03-19",
+      "effet": true,
+      "actif": true
     }
   ]
 }
