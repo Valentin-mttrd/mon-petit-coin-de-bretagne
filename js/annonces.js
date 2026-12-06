@@ -23,7 +23,7 @@
     ".mpcb-popup.is-open{opacity:1}",
     ".mpcb-popup__box{position:relative;width:min(460px,100%);max-height:calc(100vh - 2.5rem);overflow:auto;background:#fff;border-radius:var(--radius-lg,20px);box-shadow:0 30px 70px -30px rgba(6,20,32,.6);transform:translateY(14px) scale(.98);transition:transform .45s cubic-bezier(.22,1,.36,1)}",
     ".mpcb-popup.is-open .mpcb-popup__box{transform:none}",
-    ".mpcb-popup__img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-lg,20px) var(--radius-lg,20px) 0 0}",
+    ".mpcb-popup__img{display:block;width:100%;height:auto;max-height:min(62vh,560px);object-fit:contain;background:var(--linen,#e3eef2);border-radius:var(--radius-lg,20px) var(--radius-lg,20px) 0 0}",
     ".mpcb-popup__body{padding:1.6rem 1.6rem 1.75rem}",
     ".mpcb-popup__body h2{margin:0 0 .6rem;font-family:var(--font-title,Georgia,serif);font-size:1.55rem;line-height:1.2;color:var(--navy,#0f3247)}",
     ".mpcb-popup__body p{margin:0;color:var(--ink,#0b1a22);font-size:1rem;line-height:1.6}",

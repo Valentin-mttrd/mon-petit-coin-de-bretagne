@@ -821,3 +821,72 @@ a.nearby-teaser__item:hover { background: var(--mist); transform: translateX(3px
 .nearby-teaser__body { flex: 1; }
 .nearby-teaser__body strong { display: block; color: var(--navy-deep); font-size: 0.95rem; }
 .nearby-teaser__body span { font-size: 0.82rem; color: var(--slate); }
+
+/* ---------- Carrousels de photos (ajoutés depuis /admin) ---------- */
+.carousel-section .section-head { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.carousel { position: relative; }
+.carousel__track {
+  display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-bottom: 0.25rem;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 2px solid var(--azure); outline-offset: 4px; border-radius: var(--radius); }
+.carousel__slide { flex: 0 0 auto; margin: 0; scroll-snap-align: center; max-width: 88%; }
+.carousel__slide img {
+  display: block; height: clamp(240px, 58vh, 600px); width: auto; max-width: 100%;
+  object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-whisper);
+  cursor: zoom-in; background: var(--linen);
+}
+.carousel__slide figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--slate); max-width: 46ch; }
+.carousel__slide figcaption:empty { display: none; }
+.carousel__btn {
+  position: absolute; top: calc(clamp(240px, 58vh, 600px) / 2); transform: translateY(-50%);
+  width: 3rem; height: 3rem; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.94); color: var(--navy); box-shadow: var(--shadow-soft);
+  cursor: pointer; transition: opacity 0.25s, transform 0.25s var(--ease-tide);
+}
+.carousel__btn svg { width: 1.4rem; height: 1.4rem; }
+.carousel__btn--prev { left: 0.75rem; }
+.carousel__btn--next { right: 0.75rem; }
+.carousel__btn:hover { transform: translateY(-50%) scale(1.06); }
+.carousel__btn:focus-visible { outline: 2px solid var(--azure); outline-offset: 2px; }
+.carousel__btn:disabled { opacity: 0; pointer-events: none; }
+.carousel__dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.15rem; margin-top: 1rem; }
+.carousel__dots button {
+  width: 1.75rem; height: 1.75rem; border: 0; padding: 0; background: none; cursor: pointer;
+  display: grid; place-items: center;
+}
+.carousel__dots button::before {
+  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--lagoon-deep);
+  transition: background 0.25s, transform 0.25s;
+}
+.carousel__dots button[aria-current="true"]::before { background: var(--navy); transform: scale(1.3); }
+@media (max-width: 639px) {
+  .carousel__btn { display: none; }
+  .carousel__slide img { height: clamp(220px, 52vh, 460px); }
+}
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 1100; display: none; align-items: center; justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem) clamp(0.5rem, 6vw, 5rem); background: rgba(6, 20, 32, 0.94);
+}
+.lightbox.is-open { display: flex; }
+.lightbox__figure { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 100%; max-height: 100%; }
+.lightbox__figure img { max-width: 100%; max-height: calc(100vh - 8rem); width: auto; height: auto; object-fit: contain; border-radius: var(--radius); }
+.lightbox__figure figcaption { margin-top: 0.8rem; color: var(--lagoon); font-size: 0.95rem; text-align: center; max-width: 60ch; }
+.lightbox__close, .lightbox__nav {
+  position: absolute; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, 0.12); color: #fff;
+}
+.lightbox__close { top: 1rem; right: 1rem; width: 2.8rem; height: 2.8rem; font-size: 1.8rem; line-height: 1; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); width: 3rem; height: 3rem; }
+.lightbox__nav svg { width: 1.5rem; height: 1.5rem; }
+.lightbox__nav--prev { left: 1rem; }
+.lightbox__nav--next { right: 1rem; }
+.lightbox__close:hover, .lightbox__nav:hover { background: rgba(255, 255, 255, 0.22); }
+.lightbox__close:focus-visible, .lightbox__nav:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.lightbox__count { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); margin: 0; color: var(--lagoon); font-size: 0.85rem; }
+@media (max-width: 639px) { .lightbox__nav { display: none; } }
+.gallery img { cursor: zoom-in; }
+@media (prefers-reduced-motion: reduce) { .carousel__track { scroll-behavior: auto; } }

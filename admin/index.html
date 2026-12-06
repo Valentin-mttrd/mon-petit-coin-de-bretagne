@@ -151,6 +151,18 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
 .gallery button:hover{border-color:var(--azure)}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
 .img-current{width:100%;max-height:260px;object-fit:contain;background:var(--linen);border-radius:var(--radius);margin-bottom:1rem}
+.modal-box.mid{width:min(720px,100%)}
+.car-where{margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:var(--mist);font-size:.88rem;color:var(--navy)}
+.car-list{display:grid;gap:.6rem;margin-bottom:1rem}
+.car-empty{padding:1.4rem;border:2px dashed var(--line);border-radius:var(--radius);text-align:center;color:var(--slate);font-size:.9rem}
+.car-item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.6rem;border:1px solid var(--line);border-radius:12px;background:#fff}
+.car-item img{width:96px;height:72px;object-fit:cover;border-radius:8px;background:var(--linen)}
+.car-item .num{font-size:.75rem;font-weight:700;color:var(--slate)}
+.car-fields{display:grid;gap:.35rem}
+.car-fields input{padding:.45rem .6rem;font-size:.88rem;min-height:36px}
+.car-btns{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:flex-end;max-width:150px}
+.car-btns .btn{min-width:36px;padding:.3rem .55rem}
+.car-add{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
 
 /* Rechercher / historique */
 .results{display:grid;gap:.6rem;margin-top:1rem}
@@ -192,6 +204,9 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
   .ctx{flex-wrap:nowrap;overflow-x:auto;padding:.5rem 1rem;-webkit-overflow-scrolling:touch}
   .ctx .what{white-space:nowrap}
   .ctx .note{display:none!important}
+  .car-item{grid-template-columns:72px minmax(0,1fr)}
+  .car-item img{width:72px;height:56px}
+  .car-btns{grid-column:1/-1;max-width:none}
 }
 @media (min-width:821px){.toast{bottom:24px}}
 </style>
@@ -267,6 +282,7 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
     <div class="pagebar">
       <select id="pageSelect" aria-label="Page à modifier"></select>
       <button class="btn btn-sm btn-outline" id="photosBtn" disabled>Photos de la page</button>
+      <button class="btn btn-sm btn-outline" id="carouselBtn" disabled title="Ajouter un carrousel de photos sous la partie sélectionnée">＋ Carrousel</button>
       <a class="btn btn-sm btn-ghost" id="openLive" target="_blank" rel="noopener">Voir en ligne ↗</a>
       <span class="grow"></span>
       <span class="dirty" id="dirtyFlag" hidden>Modifications non publiées</span>
@@ -451,7 +467,29 @@ details.help summary{cursor:pointer;font-weight:600;color:var(--ocean);margin-bo
 <div class="modal" id="galleryModal" hidden role="dialog" aria-modal="true" aria-labelledby="galTitle">
   <div class="modal-box">
     <div class="modal-head"><h2 id="galTitle">Photos de la page</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
-    <div class="modal-body"><p class="small muted" style="margin-top:0">Choisissez la photo à remplacer.</p><div class="gallery" id="galleryGrid"></div></div>
+    <div class="modal-body"><p class="small muted" style="margin-top:0">Choisissez la photo à remplacer. Les photos d'un carrousel ou d'une galerie ouvrent leur gestionnaire.</p><div class="gallery" id="galleryGrid"></div></div>
+  </div>
+</div>
+
+<div class="modal" id="carModal" hidden role="dialog" aria-modal="true" aria-labelledby="carTitle">
+  <div class="modal-box mid">
+    <div class="modal-head"><h2 id="carTitle">Carrousel de photos</h2><button class="btn btn-ghost icon-btn" data-close aria-label="Fermer">×</button></div>
+    <div class="modal-body">
+      <p class="car-where" id="carWhere" hidden></p>
+      <div class="field" id="carHeadingField">
+        <label for="carHeading">Titre au-dessus des photos</label>
+        <input type="text" id="carHeading" maxlength="80" placeholder="ex. La chambre en images">
+        <span class="hint">Laissez vide pour ne pas afficher de titre.</span>
+      </div>
+      <div class="car-list" id="carList"></div>
+      <div class="car-add">
+        <label class="btn btn-outline" for="carFiles">＋ Ajouter des photos…</label>
+        <span class="hint" id="carAddHint">Vous pouvez en choisir plusieurs d'un coup. Elles sont redimensionnées et allégées automatiquement.</span>
+      </div>
+      <input type="file" id="carFiles" accept="image/*" multiple hidden>
+      <input type="file" id="carReplace" accept="image/*" hidden>
+    </div>
+    <div class="modal-foot"><button class="btn btn-danger" id="carDelete">Supprimer</button><button class="btn btn-outline" id="carConvert" hidden>Transformer en carrousel</button><span style="flex:1"></span><button class="btn btn-ghost" data-close>Annuler</button><button class="btn btn-primary" id="carApply">Appliquer</button></div>
   </div>
 </div>
 
@@ -978,6 +1016,12 @@ var Editor = {
     });
     $("#publishPage").addEventListener("click", function () { self.publish(); });
     $("#photosBtn").addEventListener("click", function () { self.openGallery(); });
+    $("#carouselBtn").addEventListener("click", function () { self.newCar(); });
+    $("#carFiles").addEventListener("change", function (e) { self.addCarFiles(e); });
+    $("#carReplace").addEventListener("change", function (e) { self.replaceCarFile(e); });
+    $("#carApply").addEventListener("click", function () { self.applyCar(); });
+    $("#carDelete").addEventListener("click", function () { self.deleteCar(); });
+    $("#carConvert").addEventListener("click", function () { self.car.convert = true; self.renderCar(); });
     $$("#ctxBar [data-act]").forEach(function (b) {
       b.addEventListener("mousedown", function (e) { e.preventDefault(); }); // garder la sélection dans la page
       b.addEventListener("click", function () { self.action(b.dataset.act); });
@@ -990,7 +1034,7 @@ var Editor = {
 
   reset: function () {
     this.baseline = ""; this.pending = {}; this.idoc = null; this.page = null; this.current = null;
-    $("#pageFrame").onload = null; $("#pageFrame").srcdoc = ""; $("#pageSelect").value = ""; $("#ctxBar").hidden = true; $("#photosBtn").disabled = true;
+    $("#pageFrame").onload = null; $("#pageFrame").srcdoc = ""; $("#pageSelect").value = ""; $("#ctxBar").hidden = true; $("#photosBtn").disabled = true; $("#carouselBtn").disabled = true;
     $("#frameMsg").hidden = false;
     $("#frameMsg").innerHTML = "<div><h3>Choisissez une page</h3><p>Touchez ensuite un texte pour le modifier, ou une photo pour la remplacer.</p></div>";
     this.updateDirty();
@@ -1015,6 +1059,7 @@ var Editor = {
         var inner = t[0].replace(/"[^"]*"|'[^']*'/g, '""').replace(/^<[a-zA-Z0-9-]+/, "").replace(/\/?>$/, "");
         inner.split(/\s+/).forEach(function (tok) { if (/^[a-zA-Z_:][\w:.-]*$/.test(tok)) bare[tok.toLowerCase()] = 1; });
       }
+      bare["data-carousel"] = 1;
       self.bareAttrs = Object.keys(bare);
       self.rawHasNbspEntity = raw.indexOf("&nbsp;") !== -1;
       self.crlf = raw.indexOf("\r\n") !== -1;
@@ -1076,7 +1121,7 @@ var Editor = {
       var img = e.target.closest && e.target.closest("img");
       var a = e.target.closest && e.target.closest("a");
       if (a) e.preventDefault();
-      if (img) { e.preventDefault(); self.openImage(img); }
+      if (img) { e.preventDefault(); self.imageClick(img); }
     }, true);
     idoc.addEventListener("submit", function (e) { e.preventDefault(); }, true);
     idoc.addEventListener("focusin", function (e) {
@@ -1097,7 +1142,7 @@ var Editor = {
     });
     idoc.addEventListener("input", function () { clearTimeout(self.dirtyT); self.dirtyT = setTimeout(function () { self.updateDirty(); }, 250); });
     self.baseline = self.serialize();
-    $("#photosBtn").disabled = false;
+    $("#photosBtn").disabled = false; $("#carouselBtn").disabled = false;
     self.updateDirty();
   },
 
@@ -1198,7 +1243,7 @@ var Editor = {
       b.type = "button"; b.title = img.getAttribute("alt") || "Photo";
       var t = document.createElement("img"); t.src = img.currentSrc || img.src; t.alt = "";
       b.appendChild(t);
-      b.addEventListener("click", function () { closeModal("galleryModal"); self.openImage(img); });
+      b.addEventListener("click", function () { closeModal("galleryModal"); self.imageClick(img); });
       $("#galleryGrid").appendChild(b);
     });
     openModal("galleryModal");
@@ -1229,6 +1274,232 @@ var Editor = {
       if (img.hasAttribute("width") || img.hasAttribute("height")) { img.setAttribute("width", this.imgNew.width); img.setAttribute("height", this.imgNew.height); }
     }
     closeModal("imgModal"); this.updateDirty();
+  },
+
+  /* ---------- Carrousels et galeries ---------- */
+  imageClick: function (img) {
+    var col = img.closest("[data-carousel], .gallery");
+    if (col) this.openCar(col); else this.openImage(img);
+  },
+  newCar: function () {
+    if (!this.idoc) return;
+    var cur = this.current && this.current.isConnected ? this.current : null;
+    var anchor = cur ? cur.closest("main > section, body > section") : null;
+    var where;
+    if (anchor) {
+      var h = anchor.querySelector("h1,h2,h3");
+      where = "Le carrousel sera placé sous la partie « " + (h ? h.textContent.trim().slice(0, 60) : "sélectionnée") + " ».";
+    } else {
+      where = "Le carrousel sera placé en bas de la page. Pour choisir un autre endroit, touchez d'abord un texte de la page puis « ＋ Carrousel ».";
+    }
+    this.car = { kind: "carousel", isNew: true, root: null, anchor: anchor, heading: "Photos", items: [] };
+    $("#carWhere").textContent = where; $("#carWhere").hidden = false;
+    this.renderCar();
+    openModal("carModal");
+  },
+  openCar: function (root) {
+    var isCar = root.hasAttribute("data-carousel");
+    var sec = root.closest("section.carousel-section");
+    var h2 = isCar && sec ? sec.querySelector(".section-head h2") : null;
+    var items = isCar
+      ? $$(".carousel__slide", root).map(function (f) {
+          var img = f.querySelector("img"), cap = f.querySelector("figcaption");
+          return img ? { img: img.cloneNode(true), alt: img.getAttribute("alt") || "", cap: cap ? cap.textContent.trim() : "" } : null;
+        }).filter(Boolean)
+      : $$("img", root).map(function (img) { return { img: img.cloneNode(true), alt: img.getAttribute("alt") || "", cap: "" }; });
+    this.car = { kind: isCar ? "carousel" : "gallery", isNew: false, root: root, section: sec, h2: h2, hasHead: !!(sec && sec.querySelector(".section-head")), heading: h2 ? h2.textContent.trim() : "", items: items };
+    $("#carWhere").hidden = true;
+    this.renderCar();
+    openModal("carModal");
+  },
+  renderCar: function () {
+    var self = this, c = self.car, asCar = c.kind === "carousel" || c.convert;
+    $("#carTitle").textContent = c.isNew ? "Nouveau carrousel" : asCar ? "Carrousel de photos" : "Galerie de photos";
+    $("#carHeadingField").hidden = !(c.isNew || (c.kind === "carousel" && c.section));
+    $("#carHeading").value = c.heading;
+    $("#carDelete").hidden = c.isNew;
+    $("#carDelete").textContent = c.kind === "carousel" ? "Supprimer le carrousel" : "Supprimer la galerie";
+    $("#carConvert").hidden = c.kind !== "gallery" || !!c.convert;
+    if (c.convert) { $("#carWhere").textContent = "La galerie sera transformée en carrousel quand vous cliquerez sur « Appliquer »."; $("#carWhere").hidden = false; }
+    var list = $("#carList");
+    list.innerHTML = "";
+    if (!c.items.length) { list.innerHTML = '<div class="car-empty">Aucune photo pour l\'instant. Ajoutez-en avec le bouton ci-dessous.</div>'; return; }
+    c.items.forEach(function (it, i) {
+      var row = document.createElement("div");
+      row.className = "car-item";
+      row.innerHTML = '<img alt="">' +
+        '<div class="car-fields"><span class="num">Photo ' + (i + 1) + "</span>" +
+        '<input type="text" data-f="alt" maxlength="140" placeholder="Description (ex. La terrasse au soleil)" aria-label="Description de la photo ' + (i + 1) + '">' +
+        (asCar ? '<input type="text" data-f="cap" maxlength="160" placeholder="Légende affichée sous la photo (facultatif)" aria-label="Légende de la photo ' + (i + 1) + '">' : "") +
+        "</div>" +
+        '<div class="car-btns">' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-m="-1" title="Avancer" aria-label="Avancer la photo ' + (i + 1) + '"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
+        '<button type="button" class="btn btn-sm btn-ghost" data-m="1" title="Reculer" aria-label="Reculer la photo ' + (i + 1) + '"' + (i === c.items.length - 1 ? " disabled" : "") + ">↓</button>" +
+        '<button type="button" class="btn btn-sm btn-outline" data-r>Remplacer</button>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-x title="Retirer" aria-label="Retirer la photo ' + (i + 1) + '">✕</button>' +
+        "</div>";
+      row.querySelector("img").src = it.preview || it.img.src;
+      var alt = row.querySelector('[data-f="alt"]'); alt.value = it.alt;
+      alt.addEventListener("input", function () { it.alt = alt.value; });
+      var cap = row.querySelector('[data-f="cap"]');
+      if (cap) { cap.value = it.cap; cap.addEventListener("input", function () { it.cap = cap.value; }); }
+      $$("[data-m]", row).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var j = i + Number(b.dataset.m); if (j < 0 || j >= c.items.length) return;
+          c.items.splice(j, 0, c.items.splice(i, 1)[0]); self.renderCar();
+        });
+      });
+      row.querySelector("[data-r]").addEventListener("click", function () { self.carReplaceIdx = i; $("#carReplace").click(); });
+      row.querySelector("[data-x]").addEventListener("click", function () { c.items.splice(i, 1); self.renderCar(); });
+      list.appendChild(row);
+    });
+  },
+  /* Prépare une photo choisie : redimensionnée, gardée en attente jusqu'à la publication */
+  carPhoto: function (data) {
+    var slug = this.page.replace(/\.html$/, "").replace(/[^a-z0-9]+/gi, "-");
+    var path = "assets/photos/" + slug + "-" + stamp() + "-" + Math.random().toString(36).slice(2, 6) + ".jpg";
+    this.pending[path] = data.base64;
+    var img = this.idoc.createElement("img");
+    img.setAttribute("src", data.dataUrl);
+    img.setAttribute("data-cms-new", path);
+    img.setAttribute("width", data.width); img.setAttribute("height", data.height);
+    return img;
+  },
+  addCarFiles: function (e) {
+    var self = this, files = Array.prototype.slice.call(e.target.files || []); e.target.value = "";
+    if (!files.length) return;
+    self.syncCarHeading();
+    var done = 0, failed = 0;
+    busy(true, "Préparation des photos…");
+    files.reduce(function (p, file) {
+      return p.then(function () {
+        $("#busyText").textContent = "Préparation des photos (" + (done + 1) + "/" + files.length + ")…";
+        return compressImage(file, 1800, 0.82).then(function (data) {
+          var alt = file.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").replace(/^(img|dsc|pxl|photo|image)?\s*\d[\d\s]*$/i, "").trim();
+          self.car.items.push({ img: self.carPhoto(data), alt: alt, cap: "", preview: data.dataUrl });
+        }).catch(function () { failed++; }).then(function () { done++; });
+      });
+    }, Promise.resolve()).then(function () {
+      busy(false); self.renderCar();
+      if (failed) toast(failed + " photo(s) n'ont pas pu être lues.", true);
+    });
+  },
+  replaceCarFile: function (e) {
+    var self = this, file = e.target.files[0], i = self.carReplaceIdx; e.target.value = "";
+    if (!file || !self.car.items[i]) return;
+    self.syncCarHeading();
+    busy(true, "Préparation de la photo…");
+    compressImage(file, 1800, 0.82).then(function (data) {
+      busy(false);
+      var it = self.car.items[i];
+      it.img = self.carPhoto(data); it.preview = data.dataUrl;
+      self.renderCar();
+    }).catch(function (err) { busy(false); toast(err.message || "Photo illisible.", true); });
+  },
+  syncCarHeading: function () { if (this.car) this.car.heading = $("#carHeading").value; },
+  /* Indentation de la ligne d'un élément, pour garder un fichier HTML lisible */
+  indentOf: function (el) {
+    var ws = el && el.previousSibling;
+    if (ws && ws.nodeType === 3 && /\n/.test(ws.nodeValue)) return ws.nodeValue.slice(ws.nodeValue.lastIndexOf("\n") + 1).replace(/\S/g, "");
+    return "";
+  },
+  fillLines: function (parent, nodes, indent) {
+    var idoc = this.idoc;
+    while (parent.firstChild) parent.removeChild(parent.firstChild);
+    nodes.forEach(function (n) { parent.appendChild(idoc.createTextNode("\n" + indent + "  ")); parent.appendChild(n); });
+    parent.appendChild(idoc.createTextNode("\n" + indent));
+  },
+  editable: function (el) { el.setAttribute("data-cms-edit", ""); el.setAttribute("contenteditable", "true"); return el; },
+  applyCar: function () {
+    var self = this, c = self.car, idoc = self.idoc;
+    if (!c || !idoc) return;
+    self.syncCarHeading();
+    if (!c.items.length) { toast(c.isNew ? "Ajoutez au moins une photo." : "Ajoutez au moins une photo, ou utilisez « Supprimer ».", true); return; }
+    var heading = c.heading.trim();
+    var root = c.root, asCar = c.kind === "carousel" || c.convert;
+
+    if (c.isNew) {
+      var ref = c.anchor, main = idoc.querySelector("main") || idoc.body;
+      if (!ref) {
+        var secs = $$(":scope > section", main);
+        ref = secs.length ? secs[secs.length - 1] : null;
+        if (ref && ref.classList.contains("cta-band") && secs.length > 1) ref = secs[secs.length - 2];
+      }
+      var ind = ref ? self.indentOf(ref) : "  ";
+      var sec = idoc.createElement("section");
+      sec.className = "carousel-section";
+      sec.innerHTML = "\n" + ind + '  <div class="container">\n' +
+        (heading ? ind + '    <div class="section-head reveal">\n' + ind + '      <p class="eyebrow">En images</p>\n' + ind + "      <h2></h2>\n" + ind + "    </div>\n" : "") +
+        ind + '    <div class="carousel reveal" data-carousel>\n' + ind + '      <div class="carousel__track"></div>\n' + ind + "    </div>\n" +
+        ind + "  </div>\n" + ind;
+      if (heading) { var h = sec.querySelector("h2"); h.textContent = heading; self.editable(h); self.editable(sec.querySelector(".eyebrow")); }
+      if (ref) { ref.after(sec); sec.before(idoc.createTextNode("\n\n" + ind)); }
+      else { main.appendChild(idoc.createTextNode("\n" + ind)); main.appendChild(sec); main.appendChild(idoc.createTextNode("\n")); }
+      root = sec.querySelector("[data-carousel]");
+      c.section = sec;
+    } else if (c.kind === "gallery" && c.convert) {
+      var div = idoc.createElement("div");
+      div.className = "carousel reveal";
+      div.setAttribute("data-carousel", "");
+      div.appendChild(idoc.createElement("div")).className = "carousel__track";
+      root.replaceWith(div);
+      root = div;
+    }
+
+    if (asCar) {
+      var track = root.querySelector(".carousel__track");
+      if (!track) { track = idoc.createElement("div"); track.className = "carousel__track"; root.insertBefore(track, root.firstChild); }
+      var ri = self.indentOf(root);
+      self.fillLines(root, [track], ri);
+      var slides = c.items.map(function (it) {
+        var f = idoc.createElement("figure"); f.className = "carousel__slide";
+        var img = it.img; img.setAttribute("alt", it.alt.trim()); img.setAttribute("loading", "lazy");
+        f.appendChild(img);
+        if (it.cap.trim()) { var fc = idoc.createElement("figcaption"); fc.textContent = it.cap.trim(); f.appendChild(self.editable(fc)); }
+        return f;
+      });
+      self.fillLines(track, slides, ri + "  ");
+      if (heading) root.setAttribute("aria-label", heading); else root.removeAttribute("aria-label");
+      if (!c.isNew && !c.h2 && heading && c.section) {
+        var hd = idoc.createElement("div"); hd.className = "section-head reveal";
+        var ri2 = self.indentOf(root);
+        var ey = self.editable(idoc.createElement("p")); ey.className = "eyebrow"; ey.textContent = "En images";
+        var h2n = self.editable(idoc.createElement("h2")); h2n.textContent = heading;
+        self.fillLines(hd, [ey, h2n], ri2);
+        root.before(hd); root.before(idoc.createTextNode("\n" + ri2));
+      } else if (!c.isNew && c.h2 && c.h2.isConnected) {
+        if (heading) c.h2.textContent = heading;
+        else { var head = c.h2.closest(".section-head"); var ws = head.previousSibling; if (ws && ws.nodeType === 3 && !ws.nodeValue.trim()) ws.remove(); head.remove(); }
+      }
+    } else {
+      self.fillLines(root, c.items.map(function (it) {
+        var img = it.img; img.setAttribute("alt", it.alt.trim()); img.setAttribute("loading", "lazy"); return img;
+      }), self.indentOf(root));
+    }
+    closeModal("carModal");
+    self.car = null;
+    self.updateDirty();
+    try { root.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (err) {}
+    toast(c.isNew ? "Carrousel ajouté. Cliquez sur « Publier » pour le mettre en ligne." : "Photos mises à jour. Cliquez sur « Publier » pour les mettre en ligne.");
+  },
+  deleteCar: function () {
+    var self = this, c = self.car;
+    if (!c || c.isNew || !c.root) return;
+    var label = c.kind === "carousel" ? "le carrousel" : "la galerie";
+    confirmBox("Supprimer " + label, "Retirer " + label + " et ses " + c.items.length + " photo(s) de la page ?", "Supprimer", true).then(function (ok) {
+      if (!ok) return;
+      var target = c.root;
+      var sec = c.root.closest("main > section, body > section");
+      if (sec) {
+        var other = $$("img, p, h1, h2, h3, h4, li, a, table", sec).filter(function (x) { return !c.root.contains(x) && !x.closest(".section-head"); });
+        if (!other.length) target = sec;
+      }
+      var ws = target.previousSibling;
+      if (ws && ws.nodeType === 3 && !ws.nodeValue.trim()) ws.remove();
+      target.remove();
+      closeModal("carModal"); self.car = null; self.current = null; $("#ctxBar").hidden = true;
+      self.updateDirty();
+    });
   },
 
   /* Reconstitue le fichier HTML propre à partir de la page modifiée */
@@ -1376,7 +1647,7 @@ var Hist = {
       busy(true, "Préparation…");
       GH.head().then(function (head) { return GH.tree(head.tree); }).then(function (t) {
         // On garde toujours l'outil d'administration et le script des annonces à jour
-        var keep = t.tree.filter(function (e) { return e.type === "blob" && (/^admin\//.test(e.path) && e.path !== PUB_PATH || e.path === "js/annonces.js"); })
+        var keep = t.tree.filter(function (e) { return e.type === "blob" && (/^admin\//.test(e.path) && e.path !== PUB_PATH || e.path === "js/annonces.js" || e.path === "js/carousel.js"); })
           .map(function (e) { return { path: e.path, mode: e.mode, type: "blob", sha: e.sha }; });
         busy(false);
         return publish([], "Admin : retour à la version du " + when, { baseTree: c.commit.tree.sha, extra: keep });

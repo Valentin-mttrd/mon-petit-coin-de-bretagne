@@ -31,6 +31,7 @@ contact.html                  Contact & réservation (formulaire mailto + carte)
 css/style.css                 Feuille de style unique (charte graphique)
 js/main.js                    Menu mobile, apparitions au scroll
 js/annonces.js                Pop-ups et bandeaux (gérés depuis /admin)
+js/carousel.js                Carrousels de photos + agrandissement plein écran (galeries comprises)
 content/annonces.json         Annonces enregistrées par l'espace d'administration
 admin/index.html              Espace d'administration du site
 js/activities-data.js         Données du guide local (à éditer pour ajouter/modifier une activité)
@@ -46,6 +47,7 @@ Un espace d'administration permet de modifier le site sans toucher au code, depu
 
 - **Annonces** : pop-ups d'événement (titre, texte, photo, bouton, dates d'affichage, fréquence) et bandeaux d'information en haut de page. Enregistrées dans `content/annonces.json`, affichées par `js/annonces.js` (inclus sur toutes les pages).
 - **Pages** : modification directe des textes (toucher un texte pour l'écrire), des liens et des photos de chaque page ; duplication / suppression / déplacement d'une ligne de tableau, d'un élément de liste ou d'un bloc.
+- **Carrousels** : bouton « ＋ Carrousel » dans l'éditeur de pages (placé sous la partie sélectionnée). Toucher une photo d'un carrousel ou d'une galerie ouvre son gestionnaire : ajout de plusieurs photos d'un coup, ordre, description, légende, remplacement, suppression, transformation d'une galerie en carrousel. Rendu par `js/carousel.js` (flèches, points, clavier, glisser au doigt, agrandissement plein écran).
 - **Remplacer** : rechercher un texte sur tout le site et le remplacer partout en une fois.
 - **Historique** : chaque publication est conservée ; possibilité de revenir à n'importe quelle version précédente.
 
