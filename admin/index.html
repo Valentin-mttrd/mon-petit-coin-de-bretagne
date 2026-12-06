@@ -1113,7 +1113,7 @@ var Editor = {
     var st = doc.createElement("style");
     st.setAttribute("data-cms-injected", "");
     st.textContent = ".reveal{opacity:1!important;transform:none!important;transition:none!important}" +
-      "[data-cms-edit]{cursor:text;border-radius:3px;transition:outline-color .15s}" +
+      "[data-cms-edit]{cursor:text;transition:outline-color .15s}[data-cms-edit]:not(.btn){border-radius:3px}" +
       "[data-cms-edit]:hover{outline:2px dashed rgba(63,138,166,.6);outline-offset:3px}" +
       "[data-cms-edit]:focus{outline:2px solid #3f8aa6;outline-offset:3px;background-color:rgba(191,224,236,.22)}" +
       "img{cursor:pointer}img:hover{outline:3px solid #3f8aa6;outline-offset:-3px}" +
