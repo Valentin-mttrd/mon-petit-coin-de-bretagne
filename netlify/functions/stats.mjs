@@ -21,7 +21,12 @@ async function authorized(req) {
   });
   if (!r.ok) return false;
   const repo = await r.json();
-  const ok = !!(repo.permissions && (repo.permissions.push || repo.permissions.admin || repo.permissions.maintain));
+  let ok = !!(repo.permissions && (repo.permissions.push || repo.permissions.admin || repo.permissions.maintain));
+  if (!repo.permissions) {
+    // Certaines clés ne renvoient pas les droits : on vérifie alors que c'est bien le propriétaire du dépôt
+    const u = await fetch("https://api.github.com/user", { headers: { authorization: `Bearer ${m[1]}`, accept: "application/vnd.github+json", "user-agent": "mpcb-stats" } });
+    ok = u.ok && (await u.json()).login === REPO.split("/")[0];
+  }
   if (ok) verified.set(fp, Date.now() + 10 * 60 * 1000);
   return ok;
 }
