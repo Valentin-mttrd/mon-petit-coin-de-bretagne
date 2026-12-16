@@ -287,6 +287,73 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
+  /* ---------------- Mesure d'audience (anonyme, sans cookie) ----------------
+   * Chaque page vue et quelques actions (appel, email, Booking.com, bouton
+   * « Réserver », itinéraire, demande envoyée, annonces) sont envoyées à
+   * /api/hit (netlify/functions/collect.mjs). Rien n'est stocké sur l'appareil
+   * du visiteur, hormis un repère de session effacé à la fermeture de l'onglet.
+   * Les visites depuis un appareil connecté à l'outil de gestion ne sont pas comptées. */
+  var track = function () {};
+  (function () {
+    var off = false;
+    try { off = !!(localStorage.getItem("mpcb-admin-token") || localStorage.getItem("mpcb-no-stats")); } catch (e) {}
+    if (off || location.protocol.indexOf("http") !== 0 || !(navigator.sendBeacon || window.fetch)) return;
+    var width = window.innerWidth || 0;
+    function send(data) {
+      data.p = location.pathname;
+      data.w = width;
+      var body = JSON.stringify(data);
+      try { if (navigator.sendBeacon && navigator.sendBeacon("/api/hit", new Blob([body], { type: "text/plain" }))) return; } catch (e) {}
+      try { fetch("/api/hit", { method: "POST", body: body, keepalive: true, headers: { "content-type": "text/plain" } }); } catch (e) {}
+    }
+    var session = null, first = false;
+    try { session = JSON.parse(sessionStorage.getItem("mpcb-session") || "null"); } catch (e) {}
+    if (!session) {
+      first = true;
+      var ref = "";
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+      if (ref === location.hostname.replace(/^www\./, "")) ref = "";
+      var utm = (location.search.match(/[?&]utm_source=([^&#]+)/) || [])[1];
+      session = { src: utm ? decodeURIComponent(utm).toLowerCase() : ref, entree: location.pathname, vues: {} };
+    }
+    send({ k: "v", s: first ? 1 : 0, r: first ? session.src : "" });
+    function save() { try { sessionStorage.setItem("mpcb-session", JSON.stringify(session)); } catch (e) {} }
+    save();
+    track = function (e, l) { send({ k: "e", e: e, l: l || "" }); };
+
+    /* Provenance jointe à la demande de séjour (champ caché du formulaire, visible dans l'email) */
+    var origine = document.querySelector('[data-contact-form] input[name="origine"]');
+    if (origine) {
+      var s = session.src, nom = !s ? "Accès direct" : /google/.test(s) ? "Google" : /facebook|fb\./.test(s) ? "Facebook" : /instagram/.test(s) ? "Instagram" :
+        /booking/.test(s) ? "Booking.com" : /tripadvisor/.test(s) ? "Tripadvisor" : /bing/.test(s) ? "Bing" : s;
+      origine.value = nom + " — page d'arrivée : " + session.entree;
+    }
+
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[href]");
+      if (!a || a.closest(".mpcb-popup, .mpcb-bandeau")) return;
+      var href = a.getAttribute("href") || "";
+      if (/^tel:/i.test(href)) track("tel");
+      else if (/^mailto:/i.test(href)) track("mail");
+      else if (/booking\.com/i.test(href)) track("booking");
+      else if (/google\.[a-z.]+\/maps|maps\.google|maps\.app\.goo\.gl|goo\.gl\/maps|waze\.com/i.test(href)) track("itineraire");
+      else if (/contact\.html/i.test(href) && /r[ée]serv/i.test(a.textContent)) track("reserver");
+    }, true);
+
+    /* Annonces (js/annonces.js) : affichage compté une fois par visite, et clics */
+    document.addEventListener("mpcb:annonce", function (ev) {
+      var d = ev.detail || {}, titre = String(d.titre || "Annonce").slice(0, 80);
+      if (d.action === "vue") {
+        if (session.vues[titre]) return;
+        session.vues[titre] = 1; save();
+        track("annonce-vue", titre);
+      } else if (d.action === "clic") {
+        track("annonce-clic", titre);
+      }
+    });
+  })();
+  window.MPCB_track = function (e, l) { track(e, l); };
+
   /* Grande photo d'accueil : respiration lente, comme la surface de l'eau, et léger parallaxe */
   if (heroImg && !reduceMotion && !isSmall()) {
     var t0 = Date.now();
