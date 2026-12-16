@@ -82,6 +82,11 @@
     document.head.appendChild(s);
   }
 
+  // Prévient la mesure d'audience (js/main.js) qu'une annonce est vue ou cliquée
+  function signal(action, titre) {
+    try { document.dispatchEvent(new CustomEvent("mpcb:annonce", { detail: { action: action, titre: titre } })); } catch (e) {}
+  }
+
   function showBandeau(a) {
     var key = "mpcb-bandeau-ferme-" + a.id;
     if (store.get("sessionStorage", key)) return;
@@ -97,7 +102,11 @@
       store.set("sessionStorage", key, "1");
       el.remove();
     });
+    var titreB = String(a.texte || "Bandeau").replace(/\s+/g, " ").slice(0, 60);
+    var lienB = el.querySelector("a");
+    if (lienB) lienB.addEventListener("click", function () { signal("clic", titreB); });
     document.body.insertBefore(el, document.body.firstChild);
+    signal("vue", titreB);
   }
 
   function showPopup(a) {
@@ -143,8 +152,12 @@
       wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
       wrap.querySelector(".mpcb-popup__close").addEventListener("click", close);
       document.addEventListener("keydown", onKey);
+      var titreP = String(a.titre || "Pop-up").slice(0, 60);
+      var lienP = wrap.querySelector(".mpcb-popup__body a");
+      if (lienP) lienP.addEventListener("click", function () { signal("clic", titreP); });
       document.body.appendChild(wrap);
       requestAnimationFrame(function () { wrap.classList.add("is-open"); });
+      if (!window.MPCB_ANNONCES_APERCU) signal("vue", titreP);
       if (!window.MPCB_ANNONCES_APERCU) wrap.querySelector(".mpcb-popup__close").focus();
 
       if (a.frequence === "une-fois") store.set("localStorage", key, "1");

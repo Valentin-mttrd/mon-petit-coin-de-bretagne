@@ -1,0 +1,8 @@
+{
+  "name": "mon-petit-coin-de-bretagne",
+  "private": true,
+  "description": "Site de la maison d'hôtes Mon Petit Coin de Bretagne (pages statiques) et fonctions Netlify de mesure d'audience.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

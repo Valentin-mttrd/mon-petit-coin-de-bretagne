@@ -97,6 +97,7 @@
     })
       .then(function (response) {
         if (response.ok) {
+          if (window.MPCB_track) window.MPCB_track("formulaire");
           form.hidden = true;
           if (successPanel) {
             successPanel.hidden = false;
